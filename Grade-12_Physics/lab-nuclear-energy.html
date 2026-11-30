@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuclear Energy Generation | HeinPop-Lab</title>
+    <meta name="description" content="Explore an interactive 3D simulation of Nuclear Fission, Chain Reaction, Water Flow, Steam Turbine, and Reactor Cooling for Grade 12 Myanmar curriculum.">
+    <meta name="keywords" content="Grade 12 Physics, Nuclear Energy, Nuclear Fission, Chain Reaction, Water Flow, Steam Turbine, Cooling System, Physics Simulation, HeinPop, Myanmar Curriculum, 3D Physics Lab">
+    <meta name="author" content="HeinPop">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://heinpop.xyz/Grade-12_Physics/lab-nuclear-energy.html">
+
+    <!-- === OPEN GRAPH / SOCIAL MEDIA SEO === -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://heinpop.xyz/Grade-12_Physics/lab-nuclear-energy.html">
+    <meta property="og:title" content="Nuclear Energy Generation Simulation | HeinPop-Lab">
+    <meta property="og:description" content="Interactive 3D simulation of Nuclear Fission, Chain Reaction, Water Flow, Steam Turbine, and Reactor Cooling for Grade 12 Myanmar curriculum built by HeinPop.">
+    <meta property="og:image" content="https://heinpop.xyz/img/logo.svg">
+
+    <!-- === TWITTER CARD SEO === -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heinpop.xyz/Grade-12_Physics/lab-nuclear-energy.html">
+    <meta name="twitter:title" content="Nuclear Energy Generation Simulation | HeinPop-Lab">
+    <meta name="twitter:description" content="Interactive 3D simulation of Nuclear Fission, Chain Reaction, Water Flow, Steam Turbine, and Reactor Cooling for Grade 12 Myanmar curriculum built by HeinPop.">
+    <meta name="twitter:image" content="https://heinpop.xyz/img/logo.svg">
+
+    <!-- === STRUCTURED DATA === -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": "Nuclear Energy Production Simulation",
+      "description": "Interactive 3D simulation of Nuclear Fission, Chain Reaction, Water Flow, Steam Turbine, and Reactor Cooling designed for Grade 12 Physics students.",
+      "educationalLevel": "Grade 12",
+      "learningResourceType": "Interactive Simulation",
+      "author": {
+        "@type": "Person",
+        "name": "HeinPop"
+      },
+      "url": "https://heinpop.xyz/Grade-12_Physics/lab-nuclear-energy.html"
+    }
+    </script>
+
+    <!-- Material Symbols & Styles -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="lab.css">
+    <link rel="icon" type="image/x-icon" href="../img/logo.svg">
+
+    <!-- Three.js Core & Controls & GLTFLoader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+
+    <!-- MathJax for LaTeX Formulas -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Lab JavaScript File (Realistic PWR Simulation with U-235 Burnup) -->
+    <script src="lab-nuclear-energy.js" defer></script>
+</head>
+<body class="dark-theme">
+
+   <nav class="navbar">
+        <div class="logo">
+            <img src="../img/logo.svg" alt="HeinPop Logo" class="logo_img">
+            <a href="../index.html#home" class="logo_name">HeinPop</a>
+        </div>
+        
+        <div class="nav-controls">
+            <button id="theme-toggle" class="toolbar-btn" aria-label="Toggle Theme">
+                <span class="material-symbols-outlined">light_mode</span>
+            </button>
+            <button id="lang-toggle" class="toolbar-btn" aria-label="Switch Language">
+                <span class="lang-text">MM</span>
+            </button>
+            <button class="menu-toggle" aria-label="Toggle Navigation">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="../index.html#home" data-en="Home" data-mm="ပင်မစာမျက်နှာ">Home</a></li>
+            <li><a href="../index.html#my-workflow" data-en="My-workflow" data-mm="ကျွန်ုပ်၏လုပ်ငန်းစဉ်">About</a></li>
+            <li class="dropdown">
+                <a href="../index.html#skills" class="dropdown-btn">
+                    <span data-en="Specializations" data-mm="ကျွမ်းကျင်မှုများ">Specializations</span>
+                    <span class="material-symbols-outlined dropdown-icon">expand_more</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="../Motion_Graphic_&_Videos.html" data-en="Motion Graphics & Video" data-mm="မိုရှင်းဂရပ်ဖစ်နှင့် ဗီဒီယို">Motion Graphics & Video</a></li>
+                    <li><a href="../Graphic_&_UI_Design.html" data-en="Graphic & UI Design" data-mm="ဂရပ်ဖစ်နှင့် UI ဒီဇိုင်း">Graphic & UI Design</a></li>
+                    <li><a href="../Front-End_Architecture.html" data-en="Front-End Architecture" data-mm="ရှေ့တန်း ဝဘ်ဖွံ့ဖြိုးတိုးတက်မှု">Front-End Architecture</a></li>
+                    <li><a href="../3D_Interactive.html" data-en="3D Interactive" data-mm="3D အပြန်အလှန် တုံ့ပြန်လှုပ်ရှားမှု">3D Interactive</a></li>
+                </ul>
+            </li>
+            <li><a href="../3D_Interactive.html#contact" data-en="Contact" data-mm="ဆက်သွယ်ရန်">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN LAB HERO SECTION -->
+    <section class="lab-hero max-container">
+        <div class="lab-header">
+            <span class="section-tagline" data-en="Nuclear Energy Sources" data-mm="နျူကလီးယား စွမ်းအင်အရင်းအမြစ်များ">Nuclear Energy Sources</span>
+            <h1 data-en="Nuclear Energy, Water Flow, Turbine & Cooling Simulation" data-mm="နျူကလီးယားစွမ်းအင်၊ ရေစီးကြောင်း၊ တာဘိုင်နှင့် အအေးခံစနစ် စမ်းသပ်ခန်း">Nuclear Energy, Water Flow, Turbine & Cooling Simulation</h1>
+            <p data-en="Observe nuclear fission, coolant water circulation, steam turbine rotation, and heat rejection in a complete reactor system."
+               data-mm="ဓာတ်ပေါင်းဖို ကွဲထွက်မှု၊ ရေစီးကြောင်းလည်ပတ်မှု၊ ရေနွေးငွေ့တာဘိုင် လည်ပတ်မှုနှင့် အအေးခံစနစ်တို့ကို ပြည့်စုံစွာ လေ့လာပါ။">
+               Observe nuclear fission, coolant water circulation, steam turbine rotation, and heat rejection in a complete reactor system.
+            </p>
+        </div>
+
+        <div class="lab-workspace">
+            <!-- Controls Panel -->
+            <div class="lab-controls-panel">
+                <h3>Control Center</h3>
+
+                <div class="control-group">
+                    <label for="multiplicationRange">Multiplication Factor (k): <span id="multiplicationVal">1.0</span></label>
+                    <input type="range" id="multiplicationRange" min="0.5" max="1.8" step="0.1" value="1.0">
+                </div>
+
+                <div class="control-group">
+                    <label for="coolingFlowRange" data-en="Water & Cooling Flow: " data-mm="ရေစီးကြောင်း / Cooling Flow: ">Water & Cooling Flow: </label>
+                    <span><span id="coolingFlowVal">1.0</span>x</span>
+                    <input type="range" id="coolingFlowRange" min="0.2" max="2.5" step="0.1" value="1.0">
+                </div>
+
+                <div class="control-group">
+                    <label for="simSpeedRange" data-en="Simulation Speed (Slow-Mo): " data-mm="အချိန်နှုန်း / Speed (Slow-Mo): ">Simulation Speed (Slow-Mo): </label>
+                    <span><span id="simSpeedVal">1.0</span>x</span>
+                    <input type="range" id="simSpeedRange" min="0.1" max="2.5" step="0.1" value="1.0">
+                </div>
+
+                <!-- Theory Card & Equation -->
+                <div class="theory-card">
+                    <h4 data-en="Key Concept & Equation" data-mm="အဓိက သဘောတရားနှင့် ညီမျှခြင်း">Key Concept & Equation</h4>
+                    <p data-en="Fission heat boils coolant water to spin a turbine while a cooling loop rejects excess heat."
+                       data-mm="ကွဲထွက်မှုမှ အပူက ရေကိုအပူပေး၍ တာဘိုင်လည်စေပြီး အအေးခံစနစ်က ပိုလျှံအပူကို စွန့်ထုတ်ပေးသည်။">
+                       Fission heat boils coolant water to spin a turbine while a cooling loop rejects excess heat.
+                    </p>
+
+                    <div class="math-equation-box" style="margin-top: 10px; padding: 10px; background: rgba(0, 255, 204, 0.08); border-left: 3px solid #00ffcc; font-family: monospace; font-size: 14px; color: #00ffcc;">
+                        <p>\( E = \Delta m c^2 \)</p>
+                    </div>
+                </div>
+
+                <button id="resetSim" class="lab-btn btn-secondary" data-en="Reset Simulation" data-mm="မူလအတိုင်း ပြန်စရန်">Reset Simulation</button>
+                <a href="../3D_Interactive.html" class="lab-btn btn-primary" style="text-decoration: none;" data-en="Back to Main-Lab" data-mm="ပင်မစမ်းသပ်ခန်းများသို့ပြန်ရန်">Back to Main-Lab</a>
+            </div>
+
+            <!-- 3D Canvas Viewport Container -->
+            <div class="lab-canvas-container" id="canvasContainer">
+                <div class="telemetry-overlay">
+                    <div>Reactor Status: <span id="reactorStatus" style="color:#00ffcc;">NOMINAL (315 °C | 155 bar)</span></div>
+                    <div>Thermal / Core Temp: <span id="powerVal">120.0 MW | 315 °C</span></div>
+                    <div>Turbine Speed: <span id="turbineRpmVal">1,500</span> RPM</div>
+                    <div>U-235 Burn: <span id="uraniumRateVal">126.0 g/day (0.0 g used)</span></div>
+                    <div>Fuel Remaining: <span id="fuelRemainingVal" style="color:#00ffcc;">100.0%</span></div>
+                </div>
+
+                <!-- Hover Component Tooltip -->
+                <div id="component-tooltip" class="component-tooltip" aria-hidden="true" style="position: fixed; pointer-events: none; z-index: 40; display: none; background: rgba(10, 16, 28, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; padding: 10px 12px; max-width: 250px; backdrop-filter: blur(8px);">
+                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                        <span id="tooltipDot" style="width: 8px; height: 8px; border-radius: 50%; background: #00ffcc; display: inline-block;"></span>
+                        <span id="tooltipCategory" style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: #00ffcc;">COMPONENT</span>
+                    </div>
+                    <div id="tooltipName" style="font-size: 0.9rem; font-weight: 700; color: #f8fafc; margin-bottom: 2px;"></div>
+                    <div id="tooltipDesc" style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.35;"></div>
+                </div>
+
+                <!-- Fullscreen Toggle Button -->
+                <button id="fullscreenBtn" class="fullscreen-btn" title="Full Screen">
+                    <span class="material-symbols-outlined">fullscreen</span>
+                </button>
+                <canvas id="physics-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- POST-LAB RANDOM QUIZ SECTION (20 Questions Pool -> 3 Random Questions) -->
+        <div class="lab-quiz-section reveal-on-scroll" style="margin-top: 3rem; background: var(--bg-secondary, #121218); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2rem;">
+            <div class="quiz-header" style="margin-bottom: 1.5rem;">
+                <h3 data-en="Post-Lab Knowledge Check (3 Random Questions)" data-mm="စမ်းသပ်ခန်းအပြီး ဗဟုသုတစစ်ဆေးရန် (ကျပန်းမေးခွန်း ၃ ပုဒ်)">Post-Lab Knowledge Check</h3>
+                <p data-en="Test your understanding through 3 random questions selected from our physics question bank."
+                   data-mm="ရူပဗေဒ မေးခွန်းဘဏ်ကြီးထဲမှ ကျပန်းထုတ်ပေးသော မေးခွန်း ၃ ပုဒ်ဖြင့် သင်၏နားလည်မှုကို စမ်းသပ်ပါ။">
+                   Test your understanding through 3 random questions selected from our physics question bank.
+                </p>
+            </div>
+
+            <div id="quiz-form-container">
+                <div id="dynamic-quiz-questions"></div>
+
+                <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem; flex-wrap: wrap;">
+                    <button id="submit-quiz" class="lab-btn btn-primary" data-en="Submit Answers" data-mm="အဖြေလွှာတင်မည်">Submit Answers</button>
+                    <button id="refresh-quiz" class="lab-btn btn-secondary" data-en="New Questions" data-mm="မေးခွန်းအသစ်လဲမည်">New Questions</button>
+                    <span id="quiz-result-msg" style="font-weight: bold; font-size: 0.95rem;"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="neon-wrapper">
+        <div class="social reveal-on-scroll">
+            <div class="social-links">
+                <a href="https://github.com/HeinMinZaw95" aria-label="GitHub"><span class="material-symbols-outlined">code</span></a>
+                <a href="https://www.facebook.com/p/Hein-Pop-100028468212689/" aria-label="Facebook"><span class="material-symbols-outlined">photo_camera</span></a>
+                <a href="https://www.linkedin.com/in/hein-pop-932a6535a/" aria-label="LinkedIn"><span class="material-symbols-outlined">group</span></a>
+                <a href="https://youtube.com/@hein-pop" aria-label="YouTube"><span class="material-symbols-outlined">video_library</span></a>
+            </div>
+        </div>
+        <p class="reveal-on-scroll">© 2026 HeinPop. All Rights Reserved. (Yangon, Myanmar)</p>
+    </footer>
+
+    <!-- Quiz & Tooltip Visibility Script -->
+    <script>
+        const questionBank = [
+            {
+                qEn: "What process splits a heavy atomic nucleus such as Uranium-235 into lighter nuclei?",
+                qMm: "ယူရေနီယမ်-၂၃၅ ကဲ့သို့သော လေးလံသည့် အက်တမ်နျူကလိယကို ပိုပေါ့သော နျူကလိယများအဖြစ် ကွဲထွက်စေသည့် ဖြစ်စဉ်မှာ အဘယ်နည်း။",
+                optionsEn: ["Nuclear fission", "Nuclear fusion", "Thermal convection"],
+                optionsMm: ["နျူကလီးယား ကွဲထွက်ခြင်း (Nuclear fission)", "နျူကလီးယား ပေါင်းစပ်ခြင်း (Nuclear fusion)", "အပူစီးကြောင်း ဖြစ်ပေါ်ခြင်း"],
+                answer: 0
+            },
+            {
+                qEn: "What is a nuclear chain reaction?",
+                qMm: "နျူကလီးယား ကွင်းဆက်ဓာတ်ပြုမှု (Chain Reaction) ဆိုသည်မှာ အဘယ်နည်း။",
+                optionsEn: ["A self-sustaining series of fission reactions triggered by released neutrons", "A chemical burning of nuclear fuel rods", "A magnetic alignment of electrons"],
+                optionsMm: ["ထွက်လာသော နျူထရွန်များကြောင့် ကွဲထွက်မှုတုံ့ပြန်မှုများ ဆင့်ကဲဖြစ်ပေါ်နေသည့် ဖြစ်စဉ်", "နျူကလီးယား လောင်စာချောင်းများကို ဓာတုနည်းဖြင့် မီးရှို့ခြင်း", "အီလက်ထရွန်များ သံလိုက်စက်ကွင်းအတိုင်း စီတန်းခြင်း"],
+                answer: 0
+            },
+            {
+                qEn: "What does the neutron multiplication factor (k) equal in a steady, controlled reactor?",
+                qMm: "တည်ငြိမ်စွာ ထိန်းချုပ်ထားသော ဓာတ်ပေါင်းဖိုတစ်ခုတွင် နျူထရွန်ပွားနှုန်း (k) သည် မည်မျှရှိသနည်း။",
+                optionsEn: ["k ≈ 1 (Critical)", "k = 0 (Zero)", "k > 2 (Explosive)"],
+                optionsMm: ["k ≈ 1 (Critical အခြေအနေ)", "k = 0 (သုည)", "k > 2 (ပေါက်ကွဲအဆင့်)"],
+                answer: 0
+            },
+            {
+                qEn: "What happens when the multiplication factor k is less than 1?",
+                qMm: "နျူထရွန်ပွားနှုန်း k သည် ၁ ထက် နည်းနေပါက မည်သို့ဖြစ်ပေါ်သနည်း။",
+                optionsEn: ["The chain reaction dies out (Subcritical)", "Power increases exponentially", "Fusion begins automatically"],
+                optionsMm: ["ကွင်းဆက်ဓာတ်ပြုမှု တဖြည်းဖြည်း ရပ်တန့်သွားသည် (Subcritical)", "စွမ်းအင်ထွက်ရှိမှု အဆမတန် မြင့်တက်လာသည်", "နျူကလီးယားပေါင်းစပ်မှု အလိုအလျောက် စတင်သည်"],
+                answer: 0
+            },
+            {
+                qEn: "What happens when the multiplication factor k is greater than 1?",
+                qMm: "နျူထရွန်ပွားနှုန်း k သည် ၁ ထက် ကျော်လွန်နေပါက မည်သို့ဖြစ်ပေါ်သနည်း။",
+                optionsEn: ["The reaction rate and neutron population grow rapidly (Supercritical)", "The reactor stops immediately", "Radiation disappears completely"],
+                optionsMm: ["ဓာတ်ပြုနှုန်းနှင့် နျူထရွန်အရေအတွက် လျင်မြန်စွာ တိုးပွားလာသည် (Supercritical)", "ဓာတ်ပေါင်းဖို ချက်ချင်းရပ်သွားသည်", "ဓာတ်ရောင်ခြည် လုံးဝပျောက်ကွယ်သွားသည်"],
+                answer: 0
+            },
+            {
+                qEn: "What is the main role of control rods inside a nuclear reactor?",
+                qMm: "နျူကလီးယား ဓာတ်ပေါင်းဖိုအတွင်းရှိ ထိန်းချုပ်တံများ (Control Rods) ၏ အဓိက လုပ်ဆောင်ချက်မှာ အဘယ်နည်း။",
+                optionsEn: ["Absorb excess neutrons to regulate the reaction rate", "Cool the turbine blades directly", "Generate electricity without steam"],
+                optionsMm: ["ဓာတ်ပြုနှုန်းကို ထိန်းညှိရန် ပိုလျှံနေသော နျူထရွန်များကို စုပ်ယူခြင်း", "တာဘိုင်ပန်ကာရွက်များကို တိုက်ရိုက်အေးစေခြင်း", "ရေနွေးငွေ့မပါဘဲ လျှပ်စစ်ထုတ်လုပ်ခြင်း"],
+                answer: 0
+            },
+            {
+                qEn: "What is the purpose of a moderator in a thermal nuclear reactor?",
+                qMm: "အပူသုံး နျူကလီးယားဓာတ်ပေါင်းဖိုတွင် နှေးကွေးစေသည့်ပစ္စည်း (Moderator) ၏ ရည်ရွယ်ချက်မှာ အဘယ်နည်း။",
+                optionsEn: ["Slow down fast neutrons so they are more likely to cause fission", "Speed up electrons to light speed", "Block all gamma rays"],
+                optionsMm: ["ကွဲထွက်မှု ဖြစ်စေရန် အလားအလာပိုများစေရန် လျင်မြန်သော နျူထရွန်များကို နှေးကွေးစေခြင်း", "အီလက်ထရွန်များကို အလင်းအလျင်အထိ မြန်စေခြင်း", "ဂမ်မာရောင်ခြည်အားလုံးကို တားဆီးခြင်း"],
+                answer: 0
+            },
+            {
+                qEn: "According to Einstein's equation E = Δmc², what does Δm represent?",
+                qMm: "အိုင်းစတိုင်း၏ ညီမျှခြင်း E = Δmc² အရ Δm သည် အဘယ်အရာကို ကိုယ်စားပြုသနည်း။",
+                optionsEn: ["The mass defect converted into energy", "The speed of a neutron", "The temperature of the coolant"],
+                optionsMm: ["စွမ်းအင်အဖြစ် ပြောင်းလဲသွားသော ဒြပ်ထုလျော့နည်းမှု (Mass defect)", "နျူထရွန်တစ်လုံး၏ အလျင်", "အအေးခံရည်၏ အပူချိန်"],
+                answer: 0
+            },
+            {
+                qEn: "How does a conventional nuclear power plant produce electrical energy?",
+                qMm: "ပုံမှန် နျူကလီးယားဓာတ်အားပေးစက်ရုံတစ်ခုသည် လျှပ်စစ်စွမ်းအင်ကို မည်သို့ ထုတ်လုပ်သနည်း။",
+                optionsEn: ["Fission heat boils water to make steam that drives a turbine and generator", "Fission directly converts neutrons into household AC current", "Nuclear rods spin magnets directly without heat"],
+                optionsMm: ["ကွဲထွက်မှုမှ အပူက ရေကိုကျို၍ ရေနွေးငွေ့ဖြင့် တာဘိုင်နှင့် ဂျင်နရေတာကို လည်စေသည်", "နျူထရွန်များကို အိမ်သုံးလျှပ်စစ်အဖြစ် တိုက်ရိုက်ပြောင်းလဲသည်", "အပူမပါဘဲ နျူကလီးယားတံများက သံလိုက်ကို တိုက်ရိုက်လှည့်သည်"],
+                answer: 0
+            },
+            {
+                qEn: "Which isotope is commonly used as fuel in nuclear fission reactors?",
+                qMm: "နျူကလီးယား ကွဲထွက်မှု ဓာတ်ပေါင်းဖိုများတွင် လောင်စာအဖြစ် အများဆုံး အသုံးပြုလေ့ရှိသော အိုင်ဆိုတုပ်မှာ အဘယ်နည်း။",
+                optionsEn: ["Uranium-235", "Carbon-12", "Helium-4"],
+                optionsMm: ["ယူရေနီယမ်-၂၃၅ (Uranium-235)", "ကာဗွန်-၁၂ (Carbon-12)", "ဟီလီယမ်-၄ (Helium-4)"],
+                answer: 0
+            },
+            {
+                qEn: "What is nuclear fusion?",
+                qMm: "နျူကလီးယား ပေါင်းစပ်ခြင်း (Nuclear fusion) ဆိုသည်မှာ အဘယ်နည်း။",
+                optionsEn: ["Combining light nuclei into a heavier nucleus with energy release", "Splitting a heavy nucleus into smaller parts", "Cooling radioactive water"],
+                optionsMm: ["ပေါ့ပါးသော နျူကလိယများ ပေါင်းစပ်၍ ပိုလေးသော နျူကလိယဖြစ်လာပြီး စွမ်းအင်ထွက်ရှိခြင်း", "လေးလံသော နျူကလိယကို အပိုင်းငယ်များအဖြစ် ခွဲထုတ်ခြင်း", "ရေဒီယိုသတ္တိကြွရေကို အအေးခံခြင်း"],
+                answer: 0
+            },
+            {
+                qEn: "Where does nuclear fusion naturally occur on a massive scale?",
+                qMm: "နျူကလီးယား ပေါင်းစပ်မှုသည် သဘာဝအတိုင်း အကြီးအကျယ် ဖြစ်ပေါ်နေသည့် နေရာမှာ အဘယ်နည်း။",
+                optionsEn: ["In the core of the Sun and stars", "Inside standard home batteries", "In Earth's ocean trenches"],
+                optionsMm: ["နေနှင့် ကြယ်များ၏ ဗဟိုအတွင်းပိုင်းတွင်", "သာမန် အိမ်သုံးဘက်ထရီများအတွင်း", "ကမ္ဘာ့ပင်လယ်ကြမ်းပြင် ချောက်ကြီးများတွင်"],
+                answer: 0
+            },
+            {
+                qEn: "What is an advantage of nuclear energy compared to fossil fuels during operation?",
+                qMm: "လည်ပတ်နေစဉ်အတွင်း ကျောက်ဖြစ်ရုပ်ကြွင်းလောင်စာများနှင့် နှိုင်းယှဉ်ပါက နျူကလီးယားစွမ်းအင်၏ အားသာချက်မှာ အဘယ်နည်း။",
+                optionsEn: ["Very high energy density with no direct CO2 emissions", "Unlimited free fuel with zero waste", "Requires no containment structures"],
+                optionsMm: ["စွမ်းအင်သိပ်သည်းဆ အလွန်မြင့်မားပြီး CO2 တိုက်ရိုက်မထွက်ခြင်း", "စွန့်ပစ်ပစ္စည်း လုံးဝမရှိဘဲ အခမဲ့လောင်စာ အကန့်အသတ်မဲ့ရရှိခြင်း", "ကာကွယ်ရေးတည်ဆောက်ပုံများ မလိုအပ်ခြင်း"],
+                answer: 0
+            },
+            {
+                qEn: "Why must spent nuclear fuel and radioactive waste be carefully managed?",
+                qMm: "အသုံးပြုပြီး နျူကလီးယားလောင်စာနှင့် ရေဒီယိုသတ္တိကြွ စွန့်ပစ်ပစ္စည်းများကို အဘယ်ကြောင့် ဂရုတစိုက် စီမံခန့်ခွဲရသနည်း။",
+                optionsEn: ["They remain radioactive and hazardous for long periods", "They dissolve rapidly into harmless salt", "They turn into clean drinking water"],
+                optionsMm: ["၎င်းတို့သည် ကာလကြာရှည် ရေဒီယိုသတ္တိကြွနေပြီး အန္တရာယ်ရှိနိုင်သောကြောင့်", "အန္တရာယ်မရှိသော ဆားအဖြစ် လျင်မြန်စွာ ပျော်ဝင်သွားသောကြောင့်", "သန့်ရှင်းသော သောက်ရေအဖြစ် ပြောင်းလဲသွားသောကြောင့်"],
+                answer: 0
+            },
+            {
+                qEn: "What does a coolant loop do in a nuclear reactor?",
+                qMm: "နျူကလီးယား ဓာတ်ပေါင်းဖိုတွင် အအေးခံစနစ် (Coolant loop) သည် မည်သည့်အလုပ်ကို လုပ်ဆောင်သနည်း။",
+                optionsEn: ["Transfers thermal energy away from the reactor core to prevent overheating", "Increases the speed of incoming alpha particles", "Measures the color of light"],
+                optionsMm: ["အပူလွန်ကဲမှု မဖြစ်စေရန် ဓာတ်ပေါင်းဖို ဗဟိုမှ အပူစွမ်းအင်ကို ထုတ်ယူပို့ဆောင်ပေးသည်", "ဝင်ရောက်လာသော အယ်လ်ဖာအမှုန်များ၏ အလျင်ကို တိုးစေသည်", "အလင်း၏ အရောင်ကို တိုင်းတာသည်"],
+                answer: 0
+            },
+            {
+                qEn: "What happens if a chain reaction is supercritical and unmoderated?",
+                qMm: "ကွင်းဆက်ဓာတ်ပြုမှုသည် Supercritical ဖြစ်ပြီး ထိန်းချုပ်မှုမရှိပါက မည်သို့ဖြစ်ပေါ်သနည်း။",
+                optionsEn: ["Energy and neutron counts escalate rapidly", "Fission stops immediately", "Temperature drops to absolute zero"],
+                optionsMm: ["စွမ်းအင်နှင့် နျူထရွန်အရေအတွက် လျင်မြန်စွာ မြင့်တက်လာသည်", "ကွဲထွက်မှု ချက်ချင်းရပ်သွားသည်", "အပူချိန် သုညဒီဂရီ အထိ ကျဆင်းသွားသည်"],
+                answer: 0
+            },
+            {
+                qEn: "What is the role of a containment building around a reactor core?",
+                qMm: "ဓာတ်ပေါင်းဖို ဗဟိုပတ်လည်ရှိ ကာကွယ်ရေးအဆောက်အအုံ (Containment building) ၏ အခန်းကဏ္ဍမှာ အဘယ်နည်း။",
+                optionsEn: ["Prevents radioactive materials from escaping into the environment", "Generates wind to cool the exterior", "Stores coal for backup power"],
+                optionsMm: ["ရေဒီယိုသတ္တိကြွပစ္စည်းများ ပတ်ဝန်းကျင်သို့ ထွက်မသွားစေရန် ကာကွယ်ပေးသည်", "အပြင်ပိုင်းကို အအေးခံရန် လေထုတ်လုပ်ပေးသည်", "အရန်ဓာတ်အားအတွက် ကျောက်မီးသွေး သိုလှောင်သည်"],
+                answer: 0
+            },
+            {
+                qEn: "Which particle typically initiates fission in Uranium-235 in a reactor?",
+                qMm: "ဓာတ်ပေါင်းဖိုအတွင်း ယူရေနီယမ်-၂၃၅ ကို ကွဲထွက်စေရန် အများအားဖြင့် စတင်တိုက်ခိုက်သည့် အမှုန်မှာ အဘယ်နည်း။",
+                optionsEn: ["A neutron", "A photon of visible light", "A water molecule"],
+                optionsMm: ["နျူထရွန် (Neutron)", "မြင်နိုင်သော အလင်းဖိုတွန်", "ရေမော်လီကျူး"],
+                answer: 0
+            },
+            {
+                qEn: "What is one major challenge in commercializing nuclear fusion on Earth?",
+                qMm: "ကမ္ဘာပေါ်တွင် နျူကလီးယား ပေါင်းစပ်မှုကို စီးပွားဖြစ် အသုံးပြုနိုင်ရန် အဓိက စိန်ခေါ်မှုတစ်ခုမှာ အဘယ်နည်း။",
+                optionsEn: ["Sustaining extreme temperatures and pressures safely", "Finding enough water on Earth", "Stopping sunlight from hitting solar panels"],
+                optionsMm: ["အလွန်မြင့်မားသော အပူချိန်နှင့် ဖိအားများကို ဘေးကင်းစွာ ထိန်းသိမ်းနိုင်ရန်", "ကမ္ဘာပေါ်တွင် ရေလုံလောက်စွာ ရှာဖွေရန်", "နေရောင်ခြည်ပြားများကို နေရောင်ထိခြင်းမှ ရပ်တန့်ရန်"],
+                answer: 0
+            },
+            {
+                qEn: "Why is nuclear power considered a low-carbon baseload energy option?",
+                qMm: "နျူကလီးယားစွမ်းအင်ကို ကာဗွန်ထုတ်လွှတ်မှုနည်းသော အခြေခံစွမ်းအင်ရွေးချယ်မှုတစ်ခုအဖြစ် အဘယ်ကြောင့် ယူဆသနည်း။",
+                optionsEn: ["It can run continuously day and night with minimal greenhouse gas output", "It only works when the wind blows", "It burns natural gas in open air"],
+                optionsMm: ["ဖန်လုံအိမ်ဓာတ်ငွေ့ အနည်းငယ်သာ ထွက်ရှိပြီး နေ့ညမပြတ် ဆက်တိုက်လည်ပတ်နိုင်သောကြောင့်", "လေတိုက်သည့်အခါမှသာ အလုပ်လုပ်သောကြောင့်", "လေပြင်တွင် သဘာဝဓာတ်ငွေ့ကို မီးရှို့သောကြောင့်"],
+                answer: 0
+            }
+        ];
+
+        let activeQuizSet = [];
+
+        function loadRandomQuiz() {
+            const shuffled = [...questionBank].sort(() => 0.5 - Math.random());
+            activeQuizSet = shuffled.slice(0, 3);
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            if (activeQuizSet.length === 0) return;
+
+            const container = document.getElementById('dynamic-quiz-questions');
+            container.innerHTML = '';
+
+            const currentLang = localStorage.getItem("portfolio-lang") || "en";
+            const isMM = currentLang === "mm";
+
+            activeQuizSet.forEach((item, index) => {
+                const qText = isMM ? item.qMm : item.qEn;
+                const opts = isMM ? item.optionsMm : item.optionsEn;
+
+                let html = `
+                    <div class="quiz-question-card" style="margin-bottom: 1.25rem;">
+                        <h4 style="color: #00ffcc; margin-bottom: 0.5rem; font-size: 1rem;">${index + 1}. ${qText}</h4>
+                        <div class="quiz-options" style="display: flex; flex-direction: column; gap: 6px; padding-left: 10px;">
+                `;
+
+                opts.forEach((opt, oIndex) => {
+                    html += `
+                        <label style="cursor: pointer; font-size: 0.9rem;">
+                            <input type="radio" name="q_${index}" value="${oIndex}"> ${opt}
+                        </label>
+                    `;
+                });
+
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+
+            document.getElementById('quiz-result-msg').textContent = '';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadRandomQuiz();
+
+            const tooltipEl = document.getElementById('component-tooltip');
+            if (tooltipEl) {
+                const observer = new MutationObserver(() => {
+                    tooltipEl.style.display = tooltipEl.classList.contains('visible') ? 'block' : 'none';
+                });
+                observer.observe(tooltipEl, { attributes: true, attributeFilter: ['class'] });
+            }
+
+            const langBtn = document.getElementById('lang-toggle');
+            if (langBtn) {
+                langBtn.addEventListener('click', () => {
+                    setTimeout(renderQuiz, 50);
+                });
+            }
+        });
+
+        document.getElementById('refresh-quiz').addEventListener('click', () => {
+            loadRandomQuiz();
+        });
+
+        document.getElementById('submit-quiz').addEventListener('click', () => {
+            const isMM = (localStorage.getItem("portfolio-lang") === "mm") || document.documentElement.lang === 'mm';
+            const msg = document.getElementById('quiz-result-msg');
+
+            let score = 0;
+            let allAnswered = true;
+
+            activeQuizSet.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                } else if (parseInt(selected.value) === item.answer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                msg.style.color = '#ee1c4b';
+                msg.textContent = isMM ? "ကျေးဇူးပြု၍ မေးခွန်းအားလုံးကို ဖြေဆိုပါ။" : "Please answer all questions.";
+                return;
+            }
+
+            msg.style.color = '#00ffcc';
+            msg.textContent = isMM
+                ? `သင့်ရမှတ် (${score}/3) ရရှိပါသည်။`
+                : `You got (${score}/3) score.`;
+        });
+    </script>
+    <script src="../app.js" defer></script>
+    <script src="physics_main.js" defer></script>
+
+</body>
+</html>
