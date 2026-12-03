@@ -17,13 +17,13 @@
     <meta property="og:description" content="Explore interactive 3D physics simulations and educational labs built for Grade 12 Myanmar curriculum by HeinPop.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://heinpop.xyz/3D_Interactive.html">
-    <meta property="og:image" content="https://heinpop.xyz/img/logo.svg">
+    <meta property="og:image" content="https://heinpop.xyz/img/3D_Interactive.webp">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="3D Interactive Physics Labs | HeinPop Portfolio">
     <meta name="twitter:description" content="Explore interactive 3D physics simulations and educational labs built for Grade 12 Myanmar curriculum by HeinPop.">
-    <meta name="twitter:image" content="https://heinpop.xyz/img/logo.svg">
+    <meta name="twitter:image" content="https://heinpop.xyz/img/3D_Interactive.webp">
 
     <!-- Structured Data (JSON-LD Schema) -->
     <script type="application/ld+json">
@@ -35,7 +35,16 @@
       "url": "https://heinpop.xyz/3D_Interactive.html",
       "author": {
         "@type": "Person",
-        "name": "HeinPop"
+        "name": "HeinPop",
+        "url": "https://heinpop.xyz/",
+        "sameAs": [
+          "https://github.com/HeinMinZaw95",
+          "https://www.facebook.com/p/Hein-Pop-100028468212689/",
+          "https://www.linkedin.com/in/hein-pop-932a6535a/",
+          "https://youtube.com/@hein-pop",
+          "https://www.facebook.com/groups/1552878778306049/",
+          "https://www.facebook.com/people/HeinPop/61597163939893/"
+        ]
       }
     }
     </script>
@@ -81,8 +90,6 @@
             <button id="lang-toggle" class="toolbar-btn" aria-label="Switch Language">
                 <span class="lang-text">MM</span>
             </button>
-            
-
             <button class="menu-toggle" aria-label="Toggle Navigation">
                 <span class="material-symbols-outlined">menu</span>
             </button>
@@ -99,73 +106,75 @@
         
             <!-- SEARCH BOX -->
             <div class="lab-search-container">
-                <input type="text" id="labSearchInput" placeholder="Search physics labs (e.g., Faraday, Motion)..." 
-                onkeyup="filterLabs()">
+                <input type="text" id="labSearchInput"
+                       placeholder="Search physics labs (e.g., Faraday, Motion)..."
+                       data-en-placeholder="Search physics labs (e.g., Faraday, Motion)..."
+                       data-mm-placeholder="စမ်းသပ်ခန်းများ ရှာရန် (ဥပမာ - Faraday, သံလိုက်, Motion)..."
+                       onkeyup="filterLabs()">
             </div>
         </div>
         
         <div class="labs-grid" id="labsGrid">
-                    <!-- Rotational Motion Lab Card -->
-                    <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-rotational-motion.html';">
-                        <div class="card-image-wrapper">
-                            <div class="lab-preview-bg">
-                                <span class="material-symbols-outlined lab-card-icon">rotate_right</span>
-                            </div>
-                            <div class="card-badge">Grade 12 Physics</div>
-                        </div>
-                        
-                        <div class="card-content">
-                            <h3 data-en="Rotational Motion & Centrifuge" data-mm="စင်ထရီဖျူဂ့်နှင့် လည်ပတ်မှု ရွေ့လျားခြင်း">Rotational Motion & Centrifuge</h3>
-                            <p data-en="Interactive 3D simulation featuring Centrifuge Rotor Dynamics, angular velocity, and centripetal acceleration."
-                                data-mm="Grade 12 ရူပဗေဒ စင်ထရီဖျူဂ့် ရိုတာ၊ ထောင့်အလျင်နှင့် ဗဟိုရှာအရှိန်တို့ကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
-                                Interactive 3D simulation featuring Centrifuge Rotor Dynamics, angular velocity, and centripetal acceleration.
-                            </p>
-                            
-                            <div class="card-footer">
-                                <div class="tech-tags">
-                                    <span class="tech-tag">Chapter-1</span>
-                                    <span class="tech-tag">3D-Lab</span>
-                                </div>
-                                <span class="explore-link">
-                                    <span data-en="Launch Lab" data-mm="စမ်းသပ်မည်">Launch Lab</span>
-                                    <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
-                                </span>
-                            </div>
-                        </div>
+            <!-- Rotational Motion Lab Card -->
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-rotational-motion.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-rotational-motion.html';}">
+                <div class="card-image-wrapper">
+                    <div class="lab-preview-bg">
+                        <span class="material-symbols-outlined lab-card-icon">rotate_right</span>
                     </div>
-
-
-                <!-- Circular Motion Lab Card -->
-                <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-circular-motion.html';">
-                    <div class="card-image-wrapper">
-                        <div class="lab-preview-bg">
-                            <span class="material-symbols-outlined lab-card-icon">radio_button_unchecked</span>
-                        </div>
-                        <div class="card-badge">Grade 12 Physics</div>
-                    </div>
+                    <div class="card-badge">Grade 12 Physics</div>
+                </div>
+                
+                <div class="card-content">
+                    <h3 data-en="Rotational Motion & Centrifuge" data-mm="စင်ထရီဖျူဂ့်နှင့် လည်ပတ်မှု ရွေ့လျားခြင်း">Rotational Motion & Centrifuge</h3>
+                    <p data-en="Interactive 3D simulation featuring Centrifuge Rotor Dynamics, angular velocity, and centripetal acceleration."
+                       data-mm="Grade 12 ရူပဗေဒ စင်ထရီဖျူဂ့် ရိုတာ၊ ထောင့်အလျင်နှင့် ဗဟိုရှာအရှိန်တို့ကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
+                       Interactive 3D simulation featuring Centrifuge Rotor Dynamics, angular velocity, and centripetal acceleration.
+                    </p>
                     
-                    <div class="card-content">
-                        <h3 data-en="Forces in Circular Motion" data-mm="စက်ဝိုင်းပုံရွေ့လျားမှုဆိုင်ရာ အားများ">Forces in Circular Motion</h3>
-                        <p data-en="Interactive 3D simulation exploring Centripetal Force, Centrifugal Force, and circular dynamics."
-                            data-mm="Grade 12 ရူပဗေဒ ဗဟိုရှာအား၊ ဗဟိုခွာအားနှင့် စက်ဝိုင်းပုံရွေ့လျားမှုဆိုင်ရာ သဘောတရားများကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
-                            Interactive 3D simulation exploring Centripetal Force, Centrifugal Force, and circular dynamics.
-                        </p>
-                        
-                        <div class="card-footer">
-                            <div class="tech-tags">
-                                <span class="tech-tag">Chapter-2</span>
-                                <span class="tech-tag">3D-Lab</span>
-                            </div>
-                            <span class="explore-link">
-                                <span data-en="Launch Lab" data-mm="စမ်းသပ်မည်">Launch Lab</span>
-                                <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
-                            </span>
+                    <div class="card-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Chapter-1</span>
+                            <span class="tech-tag">3D-Lab</span>
                         </div>
+                        <span class="explore-link">
+                            <span data-en="Launch Lab" data-mm="စမ်းသပ်မည်">Launch Lab</span>
+                            <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
+                        </span>
                     </div>
                 </div>
+            </div>
+
+            <!-- Circular Motion Lab Card -->
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-circular-motion.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-circular-motion.html';}">
+                <div class="card-image-wrapper">
+                    <div class="lab-preview-bg">
+                        <span class="material-symbols-outlined lab-card-icon">radio_button_unchecked</span>
+                    </div>
+                    <div class="card-badge">Grade 12 Physics</div>
+                </div>
+                
+                <div class="card-content">
+                    <h3 data-en="Forces in Circular Motion" data-mm="စက်ဝိုင်းပုံရွေ့လျားမှုဆိုင်ရာ အားများ">Forces in Circular Motion</h3>
+                    <p data-en="Interactive 3D simulation exploring Centripetal Force, Centrifugal Force, and circular dynamics."
+                       data-mm="Grade 12 ရူပဗေဒ ဗဟိုရှာအား၊ ဗဟိုခွာအားနှင့် စက်ဝိုင်းပုံရွေ့လျားမှုဆိုင်ရာ သဘောတရားများကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
+                       Interactive 3D simulation exploring Centripetal Force, Centrifugal Force, and circular dynamics.
+                    </p>
+                    
+                    <div class="card-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Chapter-2</span>
+                            <span class="tech-tag">3D-Lab</span>
+                        </div>
+                        <span class="explore-link">
+                            <span data-en="Launch Lab" data-mm="စမ်းသပ်မည်">Launch Lab</span>
+                            <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
 
             <!-- Fluid Dynamics Lab Card -->
-            <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-fluid-dynamics.html';">
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-fluid-dynamics.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-fluid-dynamics.html';}">
                 <div class="card-image-wrapper">
                     <div class="lab-preview-bg">
                         <span class="material-symbols-outlined lab-card-icon">air</span>
@@ -176,8 +185,8 @@
                 <div class="card-content">
                     <h3 data-en="Aerofoil Lift & Bernoulli's Principle" data-mm="လေယာဉ်တောင်ပံ လေပေါ်တင်အားနှင့် ဘာနူလီသီအိုရီ">Aerofoil Lift & Bernoulli's Principle</h3>
                     <p data-en="Interactive 3D simulation exploring airflow velocity, pressure difference, and lift force on an aeroplane."
-                        data-mm="Grade 12 ရူပဗေဒ လေစီးနှုန်း၊ ဖိအားကွာခြားချက်နှင့် လေယာဉ်တောင်ပံပေါ်ရှိ တင်အားတို့ကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
-                        Interactive 3D simulation exploring airflow velocity, pressure difference, and lift force on an aeroplane.
+                       data-mm="Grade 12 ရူပဗေဒ လေစီးနှုန်း၊ ဖိအားကွာခြားချက်နှင့် လေယာဉ်တောင်ပံပေါ်ရှိ တင်အားတို့ကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
+                       Interactive 3D simulation exploring airflow velocity, pressure difference, and lift force on an aeroplane.
                     </p>
                     
                     <div class="card-footer">
@@ -194,7 +203,7 @@
             </div>
 
             <!-- Wind Energy Lab Card -->
-            <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-wind-energy.html';">
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-wind-energy.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-wind-energy.html';}">
                 <div class="card-image-wrapper">
                     <div class="lab-preview-bg">
                         <span class="material-symbols-outlined lab-card-icon">wind_power</span>
@@ -205,8 +214,8 @@
                 <div class="card-content">
                     <h3 data-en="Wind Turbine Energy Production" data-mm="လေအားစွမ်းအင်ထုတ်လုပ်မှု">Wind Turbine Energy Production</h3>
                     <p data-en="Interactive 3D simulation exploring wind speed, blade rotation, and clean energy generation."
-                        data-mm="Grade 12 ရူပဗေဒ လေတိုက်နှုန်း၊ ပန်ကာလည်ပတ်မှုနှင့် သန့်ရှင်းသော စွမ်းအင်ထုတ်လုပ်မှုကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
-                        Interactive 3D simulation exploring wind speed, blade rotation, and clean energy generation.
+                       data-mm="Grade 12 ရူပဗေဒ လေတိုက်နှုန်း၊ ပန်ကာလည်ပတ်မှုနှင့် သန့်ရှင်းသော စွမ်းအင်ထုတ်လုပ်မှုကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
+                       Interactive 3D simulation exploring wind speed, blade rotation, and clean energy generation.
                     </p>
                     
                     <div class="card-footer">
@@ -222,7 +231,8 @@
                 </div>
             </div>
 
-            <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-sattelite-solar.html';">
+            <!-- Satellite & Solar Energy Lab Card -->
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-sattelite-solar.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-sattelite-solar.html';}">
                 <div class="card-image-wrapper">
                     <div class="lab-preview-bg">
                         <span class="material-symbols-outlined lab-card-icon">satellite_alt</span>
@@ -233,8 +243,8 @@
                 <div class="card-content">
                     <h3 data-en="Satellite & Solar Energy Simulation" data-mm="ဂြိုဟ်တုပတ်လမ်းနှင့် နေစွမ်းအင်ထုတ်လုပ်မှု">Satellite & Solar Energy Simulation</h3>
                     <p data-en="Interactive 3D simulation exploring satellite orbital dynamics, solar panel orientation, and clean energy generation."
-                        data-mm="Grade 12 ရူပဗေဒ ဂြိုဟ်တုပတ်လမ်းကြောင်း၊ ဆိုလာပြားများ နေဘက်သို့ မျက်နှာမူလှည့်ပတ်မှုနှင့် သန့်ရှင်းသော စွမ်းအင်ထုတ်လုပ်မှုကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
-                        Interactive 3D simulation exploring satellite orbital dynamics, solar panel orientation, and clean energy generation.
+                       data-mm="Grade 12 ရူပဗေဒ ဂြိုဟ်တုပတ်လမ်းကြောင်း၊ ဆိုလာပြားများ နေဘက်သို့ မျက်နှာမူလှည့်ပတ်မှုနှင့် သန့်ရှင်းသော စွမ်းအင်ထုတ်လုပ်မှုကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
+                       Interactive 3D simulation exploring satellite orbital dynamics, solar panel orientation, and clean energy generation.
                     </p>
                     
                     <div class="card-footer">
@@ -250,36 +260,36 @@
                 </div>
             </div>
 
-            <!-- Thermal Dynamics Lab Card -->            
-            <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-heat-transfer.html';">                
-                <div class="card-image-wrapper">                    
-                    <div class="lab-preview-bg">                        
-                        <span class="material-symbols-outlined lab-card-icon">device_thermostat</span>                    
-                    </div>                    
-                    <div class="card-badge">Grade 12 Physics</div>                
-                </div>                                
-                <div class="card-content">                    
-                    <h3 data-en="Heat Transfer & Thermodynamics" data-mm="အပူကူးပြောင်းခြင်းနှင့် အပူစွမ်းအင်ဗေဒ">Heat Transfer & Thermodynamics</h3>                    
+            <!-- Thermal Dynamics Lab Card -->
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-heat-transfer.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-heat-transfer.html';}">
+                <div class="card-image-wrapper">
+                    <div class="lab-preview-bg">
+                        <span class="material-symbols-outlined lab-card-icon">device_thermostat</span>
+                    </div>
+                    <div class="card-badge">Grade 12 Physics</div>
+                </div>
+                <div class="card-content">
+                    <h3 data-en="Heat Transfer & Thermodynamics" data-mm="အပူကူးပြောင်းခြင်းနှင့် အပူစွမ်းအင်ဗေဒ">Heat Transfer & Thermodynamics</h3>
                     <p data-en="Interactive 3D simulation exploring thermal conduction, temperature gradient variations, and blackbody radiation." 
-                        data-mm="Grade 12 ရူပဗေဒ အပူစီးကူးခြင်း၊ အပူချိန်ပြောင်းလဲနှုန်းနှင့် အပူဖြာထွက်ခြင်းတို့ကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">                        
-                        Interactive 3D simulation exploring thermal conduction, temperature gradient variations, and blackbody radiation.
+                       data-mm="Grade 12 ရူပဗေဒ အပူစီးကူးခြင်း၊ အပူချိန်ပြောင်းလဲနှုန်းနှင့် အပူဖြာထွက်ခြင်းတို့ကို 3D ဖြင့် လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
+                       Interactive 3D simulation exploring thermal conduction, temperature gradient variations, and blackbody radiation.
                     </p>
                     
-                    <div class="card-footer">                        
-                        <div class="tech-tags">                            
-                            <span class="tech-tag">Chapter-5</span>                            
-                            <span class="tech-tag">3D-Lab</span>                        
-                        </div>                        
-                        <span class="explore-link">                            
-                            <span data-en="Launch Lab" data-mm="စမ်းသပ်မည်">Launch Lab</span>                            
-                            <span class="material-symbols-outlined arrow-icon">arrow_forward</span>                        
-                        </span>                    
-                    </div>                
-                </div>            
+                    <div class="card-footer">
+                        <div class="tech-tags">
+                            <span class="tech-tag">Chapter-5</span>
+                            <span class="tech-tag">3D-Lab</span>
+                        </div>
+                        <span class="explore-link">
+                            <span data-en="Launch Lab" data-mm="စမ်းသပ်မည်">Launch Lab</span>
+                            <span class="material-symbols-outlined arrow-icon">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
             </div>
             
             <!-- Electromagnetic Induction Lab Card -->
-            <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-em-induction.html';">
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-em-induction.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-em-induction.html';}">
                 <div class="card-image-wrapper">
                     <div class="lab-preview-bg">
                         <span class="material-symbols-outlined lab-card-icon">bolt</span>
@@ -308,17 +318,13 @@
             </div>
 
             <!-- Magnetic Field Lab Card -->
-            <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-magnetic-field.html';">
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-magnetic-field.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-magnetic-field.html';}">
                 <div class="card-image-wrapper">
                     <div class="lab-preview-bg">
-                        <!-- Custom U-Magnet & Field Lines SVG -->
                         <svg class="lab-card-icon" width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- U-Magnet Body -->
                             <path d="M5 7v5a7 7 0 0 0 14 0V7h-4v5a3 3 0 0 1-6 0V7H5z" />
-                            <!-- Pole Dividers (N & S Tips) -->
                             <line x1="5" y1="10" x2="9" y2="10" />
                             <line x1="15" y1="10" x2="19" y2="10" />
-                            <!-- Magnetic Field Waves Above Poles -->
                             <path d="M10 4.5c1.2-1.2 2.8-1.2 4 0" />
                             <path d="M8.5 2.5c2-2 5-2 7 0" />
                         </svg>
@@ -329,8 +335,8 @@
                 <div class="card-content">
                     <h3 data-en="Magnetic Field & Two-Magnet Interaction" data-mm="သံလိုက်စက်ကွင်းနှင့် သံလိုက် ၂ တုံး အပြန်အလှန်သက်ရောက်မှု">Magnetic Field & Two-Magnet Interaction</h3>
                     <p data-en="Interactive 3D simulation of magnetic field lines, attraction, repulsion, and 3D compass grid dynamics."
-                        data-mm="သံလိုက်စက်ကွင်းမျဉ်းကြောင်းများ၊ ဆွဲငင်မှု၊ တွန်းကန်မှုနှင့် 3D သံလိုက်အိမ်မြှောင်ဇယားတို့ကို လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
-                        Interactive 3D simulation of magnetic field lines, attraction, repulsion, and 3D compass grid dynamics.
+                       data-mm="သံလိုက်စက်ကွင်းမျဉ်းကြောင်းများ၊ ဆွဲငင်မှု၊ တွန်းကန်မှုနှင့် 3D သံလိုက်အိမ်မြှောင်ဇယားတို့ကို လေ့လာနိုင်သော စမ်းသပ်ခန်း။">
+                       Interactive 3D simulation of magnetic field lines, attraction, repulsion, and 3D compass grid dynamics.
                     </p>
                     
                     <div class="card-footer">
@@ -347,14 +353,11 @@
             </div>
 
             <!-- Nuclear Energy Lab Card -->
-            <div class="portfolio-card lab-card" onclick="location.href='Grade-12_Physics/lab-nuclear-energy.html';">
+            <div class="portfolio-card lab-card" role="button" tabindex="0" onclick="location.href='Grade-12_Physics/lab-nuclear-energy.html';" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='Grade-12_Physics/lab-nuclear-energy.html';}">
                 <div class="card-image-wrapper">
                     <div class="lab-preview-bg">
-                        <!-- Custom Atom & Fission Core SVG -->
                         <svg class="lab-card-icon" width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Nucleus Core -->
                             <circle cx="12" cy="12" r="2.2" />
-                            <!-- Orbital Rings -->
                             <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)" />
                             <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)" />
                             <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(90 12 12)" />
@@ -409,8 +412,9 @@
                     </div>
                 </div>
             </div>
-            <!-- ရှာမတွေ့ပါက ပြမည့် စာသား (အစပိုင်းမှာ ပုန်းနေပါမည်) -->
-            <p id="noResultsMessage" style="text-align: center; color: var(--text-sub, #888); margin-top: 30px; display: none; font-size: 1.1rem;">
+
+            <!-- ရှာမတွေ့ပါက ပြမည့် စာသား -->
+            <p id="noResultsMessage" data-en="No matching physics labs found." data-mm="ကိုက်ညီသော စမ်းသပ်ခန်း မတွေ့ရှိပါ။" style="text-align: center; color: var(--text-sub, #888); margin-top: 30px; display: none; font-size: 1.1rem;">
                 No matching physics labs found.
             </p>
         </div>
@@ -419,13 +423,13 @@
     <footer id="contact" class="neon-wrapper">
         <div class="social reveal-on-scroll">
             <div class="social-links">
-                <a href="https://github.com/HeinMinZaw95" aria-label="GitHub"><span class="material-symbols-outlined">code</span></a>
-                <a href="https://www.facebook.com/p/Hein-Pop-100028468212689/" aria-label="Facebook"><span class="material-symbols-outlined">photo_camera</span></a>
-                <a href="https://www.linkedin.com/in/hein-pop-932a6535a/" aria-label="LinkedIn"><span class="material-symbols-outlined">group</span></a>
-                <a href="https://youtube.com/@hein-pop" aria-label="YouTube"><span class="material-symbols-outlined">video_library</span></a>
+                <a href="https://github.com/HeinMinZaw95" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="material-symbols-outlined">code</span></a>
+                <a href="https://www.facebook.com/people/HeinPop/61597163939893/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Page"><span class="material-symbols-outlined">photo_camera</span></a>
+                <a href="https://www.linkedin.com/in/hein-pop-932a6535a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="material-symbols-outlined">group</span></a>
+                <a href="https://youtube.com/@hein-pop" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><span class="material-symbols-outlined">video_library</span></a>
             </div>
         </div>
-        <p class="reveal-on-scroll">&copy; 2026 HeinPop. All Rights Reserved. (Yangon, Myanmar)</p>
+        <p class="reveal-on-scroll">© 2026 HeinPop. All Rights Reserved. (Yangon, Myanmar)</p>
         
         <div class="contact-info-strip reveal-on-scroll">
             <div class="contact-item">
@@ -468,9 +472,30 @@
 
         loadGameScore();
 
-        // SEARCH FUNCTION
+        // Sync search placeholder with language toggle if present
+        function syncSearchPlaceholder() {
+            const input = document.getElementById('labSearchInput');
+            const langBtnText = document.querySelector('#lang-toggle .lang-text');
+            if (!input || !langBtnText) return;
+            // When button shows "MM", current page language is EN; when "EN", current page language is MM
+            const isMM = langBtnText.textContent.trim().toUpperCase() === 'EN';
+            const nextPlaceholder = isMM
+                ? input.getAttribute('data-mm-placeholder')
+                : input.getAttribute('data-en-placeholder');
+            if (nextPlaceholder) input.placeholder = nextPlaceholder;
+        }
+
+        const langToggleBtn = document.getElementById('lang-toggle');
+        if (langToggleBtn) {
+            langToggleBtn.addEventListener('click', () => {
+                setTimeout(syncSearchPlaceholder, 50);
+            });
+        }
+        syncSearchPlaceholder();
+
+        // SEARCH FUNCTION (searches both visible text and EN/MM data attributes)
         function filterLabs() {
-            let input = document.getElementById('labSearchInput').value.toLowerCase();
+            let input = document.getElementById('labSearchInput').value.toLowerCase().trim();
             let grid = document.getElementById('labsGrid');
             let cards = grid.getElementsByClassName('lab-card');
             let noResultsMsg = document.getElementById('noResultsMessage');
@@ -478,8 +503,14 @@
             let matchCount = 0;
 
             for (let i = 0; i < cards.length; i++) {
-                let cardText = cards[i].innerText.toLowerCase();
-                if (cardText.includes(input)) {
+                let visibleText = cards[i].innerText.toLowerCase();
+                let attrTexts = Array.from(cards[i].querySelectorAll('[data-en], [data-mm]'))
+                    .map(el => `${el.getAttribute('data-en') || ''} ${el.getAttribute('data-mm') || ''}`)
+                    .join(' ')
+                    .toLowerCase();
+                let searchableText = `${visibleText} ${attrTexts}`;
+
+                if (!input || searchableText.includes(input)) {
                     cards[i].style.display = "";
                     matchCount++;
                 } else {
@@ -487,7 +518,6 @@
                 }
             }
 
-            // အကယ်၍ ရှာမတွေ့ခဲ့လျှင် စာသားပြရန်
             if (matchCount === 0) {
                 noResultsMsg.style.display = "block";
             } else {
