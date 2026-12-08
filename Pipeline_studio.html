@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeinPop Studio Workflow | Node-Based Image Batch Processor</title>
+    <meta name="description" content="HeinPop Pro Studio Workflow by Hein Min Zaw (@heinpop_creator) — visual node-based image batch processor, smart aspect-fit engine, multi-platform social exporter, watermark &amp; duotone studio, safe-zone preview, and AI workflow assistant.">
+    <meta name="keywords" content="HeinPop, Hein Min Zaw, Pro Studio Workflow, node image processor, batch image resize, smart aspect fit, multi-platform export, watermark tool, duotone LUT, contact sheet, ZIP manifest export, AI image workflow, heinpop.xyz">
+    <meta name="author" content="Hein Min Zaw (HeinPop)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://heinpop.xyz/Pipeline_studio.html">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HeinPop">
+    <meta property="og:url" content="https://heinpop.xyz/Pipeline_studio.html">
+    <meta property="og:title" content="HeinPop // Pro Studio Workflow — Node-Based Image Batch Processor">
+    <meta property="og:description" content="Visual node-based image batching, multi-platform exports, watermarks, duotone presets, safe-zone previews, and AI Studio assistant by HeinPop.">
+    <meta property="og:image" content="https://heinpop.xyz/img/pro-studio-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heinpop.xyz/Pipeline_studio.html">
+    <meta name="twitter:title" content="HeinPop // Pro Studio Workflow — Node-Based Image Batch Processor">
+    <meta name="twitter:description" content="Visual node-based image batching, multi-platform exports, watermarks, duotone presets, safe-zone previews, and AI Studio assistant.">
+    <meta name="twitter:image" content="https://heinpop.xyz/img/pro-studio-og.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "HeinPop Pro Studio Workflow",
+          "alternateName": "HeinPop Image Batch Studio",
+          "url": "https://heinpop.xyz/Pipeline_studio.html",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Web Browser",
+          "browserRequirements": "Requires HTML5 Canvas and JavaScript",
+          "description": "Visual node-based image batch processor, smart canvas and multi-platform social exporter, watermark and duotone studio, safe-zone previewer, and AI workflow assistant.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Hein Min Zaw",
+            "alternateName": "HeinPop",
+            "url": "https://heinpop.xyz/"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="pipeline-studio_styles.css">
+    <style>
+        .sr-only-heading {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+    <!-- JSZip & FileSaver for ZIP Bundle & Single Image Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" defer></script>
+</head>
+<body class="dark-theme">
+    <h1 class="sr-only-heading">HeinPop Pro Studio Workflow — Node-Based Image Batch Processor</h1>
+    <input type="file" id="json-import-input" accept=".json,application/json" style="display:none;" onchange="handleWorkflowJSONImport(this)">
+    <div class="studio-hover-tooltip" id="studio-hover-tooltip" role="tooltip" aria-hidden="true"></div>
+    <div class="drawer-mobile-backdrop" id="drawer-mobile-backdrop" onclick="closeMobileOverlayDrawers()"></div>
+    <!-- Top Navigation Bar with Exact HeinPop Main Page Navbar Logo Structure -->
+    <nav class="navbar" aria-label="Primary Studio Toolbar">
+        <div class="brand-wrap" data-hint="HeinPop Pro Studio Workflow — visual node-based image batch processor, multi-size social exporter, and cloud studio.">
+            <div class="logo">
+                <img
+                    class="logo_img"
+                    src="img/logo.svg"
+                    alt="HeinPop Logo"
+                    onerror="this.style.display='none'; document.getElementById('heinpop-logo-svg-fallback').style.display='inline-flex';"
+                >
+                <span id="heinpop-logo-svg-fallback" class="logo_svg_fallback" style="display:none;" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="28" height="28" rx="7" fill="#EE1C4B"/>
+                        <path d="M8 7.5V20.5M20 7.5V20.5M8 14H20" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="14" cy="14" r="2.2" fill="#FFFFFF"/>
+                    </svg>
+                </span>
+                <a class="logo_name" href="index.html">HeinPop<span style="font-size: 0.75rem; color: var(--accent); font-weight: 600; border: 1px solid var(--border-alpha); padding: 2px 8px; border-radius: 4px; margin-left: 6px;">Pro Studio Workflow</span></a>
+            </div>
+        </div>
+        <div class="nav-controls">
+            <select class="preset-select" id="workspace-preset-select" onchange="applyWorkspacePresetById(this.value)" data-hint="Switch between built-in panel layouts or cloud-synced custom workspace presets.">
+                <optgroup label="Workspace Presets" id="builtin-preset-group"></optgroup>
+                <optgroup label="Custom User Presets" id="custom-preset-group"></optgroup>
+            </select>
+            <span class="nav-divider"></span>
+            <button class="toolbar-btn active" id="btn-toggle-toolbox" onclick="toggleToolboxPanel()" data-hint="Show or hide the left Toolbox (account sync, recipes, presets, custom node groups, and image nodes).">
+                <span class="material-symbols-outlined">widgets</span>
+                <span class="nav-btn-text-sm">Toolbox</span>
+            </button>
+            <button class="toolbar-btn active" id="btn-toggle-inspector" onclick="toggleInspectorPanel()" data-hint="Show or hide the right Inspector & AI Studio Assistant drawer.">
+                <span class="material-symbols-outlined">tune</span>
+                <span class="nav-btn-text-sm">Inspector</span>
+            </button>
+            <button class="toolbar-btn active" id="btn-toggle-bottom-dock" onclick="toggleBottomDockPanel()" data-hint="Show or hide the bottom dock containing Live Preview (Before/After split + safe zones) and Automation Logs.">
+                <span class="material-symbols-outlined">dock_to_bottom</span>
+                <span class="nav-btn-text-sm">Preview</span>
+            </button>
+            <button class="toolbar-btn desktop-only-nav" id="btn-focus-graph" onclick="toggleGraphFocusMode()" data-hint="Collapse Toolbox, Inspector, and Bottom Dock for distraction-free graph editing. Shortcut: Tab.">
+                <span class="material-symbols-outlined">fullscreen</span>
+                <span>Focus</span>
+                <span class="shortcut-hint-badge">Tab</span>
+            </button>
+            <span class="nav-divider desktop-only-nav"></span>
+            <button class="toolbar-btn desktop-only-nav" id="btn-undo" onclick="undoHistory()" data-hint="Undo the last node, connection, frame, or layout change. Shortcut: Ctrl+Z." disabled>
+                <span class="material-symbols-outlined">undo</span>
+                <span class="shortcut-hint-badge">^Z</span>
+            </button>
+            <button class="toolbar-btn desktop-only-nav" id="btn-redo" onclick="redoHistory()" data-hint="Redo a previously undone change. Shortcut: Ctrl+Y or Ctrl+Shift+Z." disabled>
+                <span class="material-symbols-outlined">redo</span>
+                <span class="shortcut-hint-badge">^Y</span>
+            </button>
+            <button class="toolbar-btn desktop-only-nav" onclick="fitCanvasToView()" data-hint="Automatically zoom and center all nodes inside the canvas viewport. Shortcut: F.">
+                <span class="material-symbols-outlined">fit_screen</span>
+                <span class="shortcut-hint-badge">F</span>
+            </button>
+            <span class="nav-divider"></span>
+            <!-- AI Studio Modal & Credits Badge -->
+            <button class="toolbar-btn" onclick="openAIStudioModal()" data-hint="Open the full HeinPop AI Studio Assistant modal with prompt history, starter chips, and HeinPop AI chat.">
+                <span class="material-symbols-outlined" style="color:var(--accent);">auto_awesome</span>
+                <span class="nav-btn-text-sm">AI</span>
+                <span class="credits-pill-badge" id="creditDisplay">--</span>
+            </button>
+            <!-- Preserved Sign In Container from HeinPop AI Studio -->
+            <div id="authContainer" data-hint="Sign in with Google to sync chats, credits, custom node groups, and presets.">
+                <button class="cta-login-btn" onclick="openLoginModal()">Sign In</button>
+            </div>
+            <span class="nav-divider desktop-only-nav"></span>
+            <button class="toolbar-btn desktop-only-nav" onclick="triggerWorkflowJSONImport()" data-hint="Load a previously exported HeinPop workflow JSON file.">
+                <span class="material-symbols-outlined">upload_file</span>
+                <span>Import</span>
+            </button>
+            <button class="toolbar-btn desktop-only-nav" onclick="exportWorkflowJSON()" data-hint="Save your entire node graph, custom groups, presets, and layout state to a JSON file.">
+                <span class="material-symbols-outlined">download</span>
+                <span>JSON</span>
+            </button>
+            <button class="toolbar-btn desktop-only-nav" id="btn-shortcut-badges" onclick="toggleShortcutBadges()" data-hint="Show or hide compact keyboard shortcut badges on toolbar and canvas buttons.">
+                <span class="material-symbols-outlined">keyboard_alt</span>
+                <span>Hints</span>
+            </button>
+            <button class="toolbar-btn primary-accent desktop-only-nav" onclick="openStudioModal('palette')" data-hint="Search any command, node, recipe, or preset, or inspect all keyboard shortcuts. Shortcut: Ctrl+K or ?.">
+                <span class="material-symbols-outlined">terminal</span>
+                <span>Cmd / ?</span>
+                <span class="shortcut-hint-badge">^K</span>
+            </button>
+            <button class="toolbar-btn mobile-more-toggle" id="btn-mobile-more" onclick="toggleMobileOverflowMenu(event)" aria-label="More Studio Controls">
+                <span class="material-symbols-outlined">more_vert</span>
+            </button>
+            <button class="toolbar-btn" id="theme-toggle" aria-label="Toggle Theme" data-hint="Switch between Dark Obsidian (#0a0a0a) and Light Studio theme.">
+                <span class="material-symbols-outlined">light_mode</span>
+            </button>
+        </div>
+    </nav>
+    <!-- Tablet / Mobile Overflow Controls Popover -->
+    <div class="mobile-overflow-popover" id="mobile-overflow-popover" onclick="event.stopPropagation()">
+        <div class="panel-section-title" style="margin-bottom:0;">
+            <span>Studio Actions</span>
+            <button class="icon-micro-btn" onclick="closeMobileOverflowMenu()">Close</button>
+        </div>
+        <div class="mobile-overflow-grid">
+            <button class="toolbar-btn" onclick="closeMobileOverflowMenu(); undoHistory();">
+                <span class="material-symbols-outlined">undo</span><span>Undo</span>
+            </button>
+            <button class="toolbar-btn" onclick="closeMobileOverflowMenu(); redoHistory();">
+                <span class="material-symbols-outlined">redo</span><span>Redo</span>
+            </button>
+            <button class="toolbar-btn" onclick="closeMobileOverflowMenu(); fitCanvasToView();">
+                <span class="material-symbols-outlined">fit_screen</span><span>Fit Graph</span>
+            </button>
+            <button class="toolbar-btn" onclick="closeMobileOverflowMenu(); toggleGraphFocusMode();">
+                <span class="material-symbols-outlined">fullscreen</span><span>Focus Mode</span>
+            </button>
+            <button class="toolbar-btn" onclick="closeMobileOverflowMenu(); triggerWorkflowJSONImport();">
+                <span class="material-symbols-outlined">upload_file</span><span>Import JSON</span>
+            </button>
+            <button class="toolbar-btn" onclick="closeMobileOverflowMenu(); exportWorkflowJSON();">
+                <span class="material-symbols-outlined">download</span><span>Export JSON</span>
+            </button>
+            <button class="toolbar-btn primary-accent" style="grid-column: span 2;" onclick="closeMobileOverflowMenu(); openStudioModal('palette');">
+                <span class="material-symbols-outlined">terminal</span><span>Command Palette &amp; Shortcuts</span>
+            </button>
+        </div>
+    </div>
+    <!-- Main Toggle-Panel Studio Layout -->
+    <div class="workflow-studio-layout" id="studio-layout">
+        <aside class="workflow-sidebar" id="toolbox-container" aria-label="Node Toolbox, Recipes & Presets" data-hint="Left Toolbox: creator profile, one-click image recipes, custom presets, custom node groups, and image nodes."></aside>
+        <div class="panel-splitter" id="left-splitter" data-hint="Drag horizontally to resize the left Toolbox drawer width."></div>
+        <div class="center-workspace-column" id="center-workspace-column">
+            <section class="workflow-canvas" id="canvas" onmousedown="startCanvasPan(event)" ontouchstart="startCanvasTouch(event)" onwheel="handleCanvasZoom(event)" oncontextmenu="openQuickNodeMenu(event)" aria-label="Node Workflow Canvas" data-hint="Workflow Canvas: Drag node headers to move, drag output ports to input ports to connect, right-click or press Shift+A to add nodes, or hold Space/H/Middle-Drag to pan.">
+                <div class="canvas-hud-overlay-row">
+                    <div class="canvas-hud-top" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" data-hint="Canvas Zoom, Node Creation & Auto-Layout controls.">
+                        <span class="mono" id="canvas-zoom-label" data-hint="Current canvas zoom percentage.">88%</span>
+                        <button onclick="adjustCanvasZoom(0.1)" data-hint="Zoom in on the node graph.">+</button>
+                        <button onclick="adjustCanvasZoom(-0.1)" data-hint="Zoom out on the node graph.">-</button>
+                        <button onclick="fitCanvasToView()" data-hint="Fit all nodes cleanly into view. Shortcut: F.">Fit</button>
+                        <button onclick="resetCanvasView()" data-hint="Reset zoom to 100%. Shortcut: 0.">100%</button>
+                        <button onclick="openQuickNodeMenu()" data-hint="Open quick node search menu. Shortcut: Shift+A or Right-Click.">+ Node <span class="shortcut-hint-badge">⇧A</span></button>
+                        <button onclick="createGroupFrame()" data-hint="Add a resizable group frame / annotation box on the canvas. Shortcut: G.">+ Frame <span class="shortcut-hint-badge">G</span></button>
+                        <button onclick="buildCustomNodeGroupFromGraph()" data-hint="Bundle current transform/style steps into a reusable Custom Node Group.">+ Group</button>
+                        <button onclick="autoLayoutNodes()" data-hint="Automatically arrange connected nodes left-to-right by pipeline depth.">Auto Layout</button>
+                    </div>
+                    <div class="floating-toggle-pillbar" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" data-hint="Quickly toggle studio panels even when drawers are collapsed.">
+                        <button class="mini-btn" id="quick-pill-toolbox" onclick="toggleToolboxPanel()" data-hint="Toggle the left Toolbox drawer.">Toolbox</button>
+                        <button class="mini-btn" id="quick-pill-bottom" onclick="toggleBottomDockPanel()" data-hint="Toggle the bottom Live Preview & Automation Logs dock.">Preview/Log</button>
+                        <button class="mini-btn" id="quick-pill-inspector" onclick="toggleInspectorPanel()" data-hint="Toggle the right Node Inspector & AI Assistant drawer.">Inspector</button>
+                        <button class="mini-btn" id="quick-pill-focus" onclick="toggleGraphFocusMode()" data-hint="Toggle full-canvas Graph Focus mode. Shortcut: Tab.">Focus</button>
+                    </div>
+                </div>
+                <div class="canvas-bottom-overlay-row">
+                    <div class="canvas-shortcut-hint mono" data-hint="Essential canvas navigation & editing shortcuts.">
+                        <span><kbd class="keycap">⇧A</kbd> / Right-Click: Add Node</span>
+                        <span><kbd class="keycap">Space</kbd>/<kbd class="keycap">H</kbd>/Mid-Drag: Pan</span>
+                        <span><kbd class="keycap">⇧D</kbd>: Duplicate</span>
+                        <span><kbd class="keycap">M</kbd>: Mute/Bypass</span>
+                        <span><kbd class="keycap">P</kbd>: Pin</span>
+                        <span><kbd class="keycap">Tab</kbd>: Focus</span>
+                        <button class="hint-click-trigger" onclick="openStudioModal('shortcuts')" data-hint="View complete keyboard shortcuts list (Shortcut: ?).">Shortcuts (?)</button>
+                    </div>
+                    <div class="minimap-box" id="minimap-box" onmousedown="handleMinimapClick(event)" data-hint="Canvas Minimap: Shows nodes, frames, wires, and current viewport box. Click anywhere to jump.">
+                        <canvas id="minimap-canvas" width="168" height="100"></canvas>
+                    </div>
+                </div>
+                <div id="canvas-content-wrapper">
+                    <svg id="connection-svg">
+                        <path id="temp-connection-path" d="" stroke="var(--accent)" stroke-width="2.6" fill="none" stroke-dasharray="6,4" opacity="0.9"></path>
+                    </svg>
+                </div>
+            </section>
+            <div class="horizontal-splitter" id="bottom-splitter" data-hint="Drag vertically to resize the bottom Preview & Automation Logs dock."></div>
+            <section class="bottom-preview-console-dock" id="bottom-preview-console-dock" aria-label="Live Preview and Execution Console" data-hint="Bottom Dock: Inspect live Before/After frame output, safe zones, and pipeline execution logs.">
+                <div class="bottom-dock-header">
+                    <div class="bottom-dock-tabs">
+                        <span class="panel-title-left" style="font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; margin-right:4px;" data-hint="Live studio preview and pipeline execution log console.">
+                            <span class="live-dot"></span>
+                            <span>Studio Dock</span>
+                        </span>
+                        <button class="mini-btn active" id="dock-tab-both" onclick="setBottomDockMode('both')" data-hint="Show both Live Preview and Automation Logs side by side.">Preview + Log</button>
+                        <button class="mini-btn" id="dock-tab-preview" onclick="setBottomDockMode('preview')" data-hint="Expand Live Preview across the bottom dock.">Preview Only</button>
+                        <button class="mini-btn" id="dock-tab-console" onclick="setBottomDockMode('console')" data-hint="Expand Automation Logs across the bottom dock.">Log Only</button>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="mono" id="pinned-node-indicator" style="font-size:0.59rem; color:var(--status-running); display:none;" data-hint="Preview is currently pinned to a specific intermediate node.">[PINNED]</span>
+                        <span class="mono" id="preview-status-badge" style="font-size:0.61rem; color:var(--text-deep-muted);" data-hint="Live preview renderer status.">READY</span>
+                        <button class="icon-micro-btn" onclick="toggleBottomDockPanel(false)" data-hint="Collapse the bottom dock to give more vertical space to the graph.">
+                            <span class="material-symbols-outlined" style="font-size:14px;">keyboard_arrow_down</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bottom-dock-body">
+                    <div class="preview-stage-col" id="preview-stage-col">
+                        <div class="preview-toolbar">
+                            <div class="mode-group" role="group" aria-label="Preview View Mode" data-hint="Switch between Split comparison, processed After view, or original Before view.">
+                                <button class="mini-btn active" id="mode-btn-split" onclick="setPreviewViewMode('split')" data-hint="Split View: Drag the vertical handle or slider to compare Before vs After. Shortcut: 1.">Split <kbd class="keycap">1</kbd></button>
+                                <button class="mini-btn" id="mode-btn-after" onclick="setPreviewViewMode('after')" data-hint="After View: Inspect the full processed node/pipeline output. Shortcut: 2.">After <kbd class="keycap">2</kbd></button>
+                                <button class="mini-btn" id="mode-btn-before" onclick="setPreviewViewMode('before')" data-hint="Before View: Inspect the unmodified source asset. Shortcut: 3.">Before <kbd class="keycap">3</kbd></button>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                                <select class="inline-mini-select" id="safe-zone-select" onchange="setSafeZoneGuide(this.value)" data-hint="Overlay platform safe-zone guides (9:16 Story/Reels UI margins, 4:5 Feed, or 16:9 Banner) over the preview.">
+                                    <option value="off">Safe Zone: None</option>
+                                    <option value="story_9_16">Story / Vertical (9:16)</option>
+                                    <option value="feed_4_5">Social Feed (4:5)</option>
+                                    <option value="thumb_16_9">Banner / Thumb (16:9)</option>
+                                </select>
+                                <button class="save-single-btn" id="btn-clear-pin" onclick="clearPinnedPreviewNode()" style="display:none;" data-hint="Unpin preview and return to final pipeline output (Shortcut: P on pinned node).">
+                                    <span>Unpin</span>
+                                </button>
+                                <button class="save-single-btn" onclick="downloadCurrentPreviewImage()" data-hint="Download the currently rendered preview image to disk.">
+                                    <span class="material-symbols-outlined" style="font-size: 13px;">save_alt</span>
+                                    <span>Save</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="asset-pills-strip" id="asset-pills-strip" data-hint="Loaded batch assets: click a pill to switch which image is previewed live."></div>
+                        <div class="split-slider-bar visible" id="split-slider-bar" data-hint="Adjust Before / After split divider percentage.">
+                            <span style="color: var(--text-deep-muted); font-weight: 700;">SPLIT</span>
+                            <input type="range" id="split-range" min="0" max="100" value="50" style="flex:1; accent-color: var(--accent);" oninput="updateSplitDivider(this.value)" data-hint="Drag slider to sweep Before / After split position.">
+                            <span class="mono" id="split-pct">50%</span>
+                        </div>
+                        <div class="preview-stage-main-row">
+                            <div class="preview-stage-wrap" id="preview-stage-wrap" data-hint="Live preview viewport with checkerboard transparency backdrop.">
+                                <div class="comparison-container" id="comparison-container">
+                                    <canvas id="live-preview-canvas"></canvas>
+                                    <img id="before-full-img" class="before-full-img" alt="Original View" style="display:none;">
+                                    <div class="before-clip-layer" id="before-clip-layer">
+                                        <img id="before-clipped-img" alt="Original Clipped View">
+                                    </div>
+                                    <div class="safe-zone-overlay" id="safe-zone-overlay">
+                                        <div class="safe-zone-box" id="safe-zone-box">
+                                            <span class="safe-zone-tag" id="safe-zone-tag">SAFE ZONE</span>
+                                        </div>
+                                    </div>
+                                    <div class="split-handle-grip" id="split-handle-grip" data-hint="Drag left or right to compare Before vs After.">
+                                        <div class="split-handle-knob">↔</div>
+                                    </div>
+                                    <span class="split-badge before-lbl" id="badge-before">Before</span>
+                                    <span class="split-badge after-lbl" id="badge-after">After</span>
+                                </div>
+                            </div>
+                            <div class="preview-meta-sidebar" data-hint="Metadata & active node chain summary for the previewed asset.">
+                                <div class="meta-row">
+                                    <span>Dims</span>
+                                    <span class="meta-value mono" id="preview-dimensions">—</span>
+                                </div>
+                                <div class="meta-row">
+                                    <span>Size</span>
+                                    <span class="meta-value mono" id="preview-est-size">—</span>
+                                </div>
+                                <div class="meta-row">
+                                    <span>Output</span>
+                                    <span class="meta-value mono" id="preview-filename" style="max-width:118px;">—</span>
+                                </div>
+                                <div class="meta-row">
+                                    <span>Chain</span>
+                                    <span class="meta-value mono" id="preview-active-chain" style="max-width:124px;">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="console-log-col" id="console-log-col">
+                        <div class="panel-section-title" style="margin-bottom:0;">
+                            <span class="panel-title-left" data-hint="Real-time execution log for pipeline steps, timing metrics, cloud sync, and ZIP bundles.">
+                                <span class="material-symbols-outlined" style="font-size: 14px; color: var(--status-done);">terminal</span>
+                                <span>Automation Logs</span>
+                            </span>
+                            <button class="icon-micro-btn" onclick="clearExecutionLogs()" data-hint="Clear execution log messages.">Clear</button>
+                        </div>
+                        <div class="execution-log" id="log-box" data-hint="Pipeline execution output, timing metrics, and bundle export status.">&gt; HeinPop // Pro Studio Workflow initialized.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="panel-splitter" id="right-splitter" data-hint="Drag horizontally to resize the right Inspector & AI Assistant drawer."></div>
+        <aside class="inspector-drawer" id="inspector-drawer" aria-label="Node Inspector and AI Assistant" data-hint="Right Inspector: Configure selected node parameters, use HeinPop AI Studio Assistant, and run batch image pipelines.">
+            <div class="panel-drawer-header">
+                <span class="panel-drawer-title">
+                    <span class="material-symbols-outlined" style="font-size:15px; color:var(--accent);">tune</span>
+                    <span>Inspector &amp; AI</span>
+                </span>
+                <button class="icon-micro-btn" onclick="toggleInspectorPanel(false)" data-hint="Collapse the right Inspector drawer.">
+                    <span class="material-symbols-outlined" style="font-size:14px;">close</span>
+                </button>
+            </div>
+            <div>
+                <div class="panel-section-title">
+                    <span class="panel-title-left" data-hint="Parameters for the currently selected node on the canvas.">
+                        <span>Node Parameters</span>
+                    </span>
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <button class="icon-micro-btn" onclick="toggleMuteSelectedNode()" data-hint="Mute or bypass the currently selected node (Shortcut: M).">Mute <kbd class="keycap">M</kbd></button>
+                        <button class="icon-micro-btn" onclick="duplicateSelectedNode()" data-hint="Clone the currently selected node and its settings (Shortcut: Shift+D).">Dup <kbd class="keycap">⇧D</kbd></button>
+                    </div>
+                </div>
+                <div id="config-panel-content" style="color: var(--text-sub); font-size: 0.69rem; background: var(--bg-elevated); padding: 0.54rem; border-radius: 7px; border: 1px solid var(--border-alpha);" data-hint="Select any node card on the canvas to edit its full settings here.">
+                    Select a node to inspect parameters.
+                </div>
+            </div>
+            <!-- AI Studio Assistant Panel (Connected to Vercel AI + Local Graph Builder) -->
+            <div class="studio-card-box" data-hint="HeinPop AI Studio Assistant: Query the HeinPop AI backend, build image workflows, captions, naming tokens, or custom node groups.">
+                <div class="panel-section-title" style="margin-bottom:0.1rem;">
+                    <span class="panel-title-left">
+                        <span class="material-symbols-outlined" style="font-size: 14px; color: var(--accent);">auto_awesome</span>
+                        <span>HeinPop AI Studio</span>
+                    </span>
+                    <div style="display:flex; align-items:center; gap:4px;">
+                        <span class="credits-pill-badge" id="drawer-credits-badge" style="font-size:0.52rem; padding:1px 5px;">-- CR</span>
+                        <button class="icon-micro-btn" onclick="openAIStudioModal()" data-hint="Expand AI Studio Assistant modal with chat history.">Expand</button>
+                    </div>
+                </div>
+                <div class="starter-chip-row" data-hint="Click a starter prompt chip to auto-fill a creative brief.">
+                    <button type="button" class="starter-chip" onclick="applyAIStarterChip('Multi-platform promo pack with bold badge & watermark')">Promo Pack</button>
+                    <button type="button" class="starter-chip" onclick="applyAIStarterChip('Vertical 9:16 story drop with neon duotone LUT')">9:16 Duotone</button>
+                    <button type="button" class="starter-chip" onclick="applyAIStarterChip('Client proof contact sheet with border & batch rename')">Client Proof</button>
+                </div>
+                <textarea class="config-textarea" id="ai-prompt-input" placeholder="Describe an image campaign pack, ask HeinPop AI, or create a custom group..." data-hint="Enter a brief such as 'Promo multi-platform pack with watermark' or ask HeinPop AI."></textarea>
+                <div class="action-btn-row" style="margin-bottom:0.32rem;">
+                    <button class="icon-micro-btn" style="flex:1; justify-content:center; padding:4px;" onclick="runAIGenerateWorkflow()" data-hint="Build a full connected image node pipeline from your prompt.">Build Graph</button>
+                    <button class="icon-micro-btn" style="flex:1; justify-content:center; padding:4px;" onclick="sendHeinPopAIChatFromDrawer()" data-hint="Send prompt to HeinPop AI backend and update graph.">Ask AI</button>
+                    <button class="icon-micro-btn" style="flex:1; justify-content:center; padding:4px;" onclick="runAICreateCustomGroup()" data-hint="Create a reusable Custom Node Group preset from your prompt.">+ AI Group</button>
+                </div>
+                <div class="ai-suggestion-box" id="ai-assistant-output" data-hint="AI planner suggestions, HeinPop AI replies, and group summaries appear here.">Ready. Enter a prompt or pick a starter chip above.</div>
+            </div>
+            <div class="action-btn-group">
+                <button class="run-workflow-btn" onclick="executeDesignWorkflow()" data-hint="Run all connected nodes and export ZIP bundle with JSON & TXT manifests. Shortcut: Ctrl+Enter or F5.">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">play_arrow</span>
+                    <span>Run Pipeline</span>
+                    <kbd class="keycap" style="background:rgba(0,0,0,0.28); color:#fff; border-color:rgba(255,255,255,0.25);">^↵</kbd>
+                </button>
+                <div class="action-btn-row">
+                    <button class="export-btn" onclick="loadDemoSampleAssets()" data-hint="Reset and load 3 built-in sample images for instant testing.">
+                        <span class="material-symbols-outlined" style="font-size: 14px;">photo_library</span>
+                        <span>Samples</span>
+                    </button>
+                    <button class="export-btn" onclick="quickSaveCustomPresetFromBar()" data-hint="Save the current panel layout and node graph as a custom preset (syncs to Firestore when signed in).">
+                        <span class="material-symbols-outlined" style="font-size: 14px;">bookmark_add</span>
+                        <span>Save Preset</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <!-- Preserved HeinPop Sign In Modal (cyber-modal-overlay / cyber-modal-card / btn-google-signin) -->
+    <div class="cyber-modal-overlay" id="loginModal" onclick="if(event.target.id==='loginModal') closeLoginModal()">
+        <div class="cyber-modal-card" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+            <button type="button" class="cyber-modal-close" onclick="closeLoginModal()" aria-label="Close Sign In Modal">
+                <span class="material-symbols-outlined" style="font-size:16px;">close</span>
+            </button>
+            <div style="text-align:center; margin-bottom:1rem;">
+                <div class="logo_svg_fallback" style="width:40px; height:40px; margin:0 auto 0.6rem auto; border-radius:10px; background:var(--accent); box-shadow:0 4px 14px var(--accent-glow);">
+                    <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 7.5V20.5M20 7.5V20.5M8 14H20" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 id="loginModalTitle" style="margin:0 0 0.25rem 0; font-size:1.05rem; font-weight:800;">HeinPop <span style="color:var(--accent);">Pro Studio</span></h2>
+                <p style="margin:0; font-size:0.72rem; color:var(--text-sub);">Sign in with Google to sync your credits, chat history, custom node groups, and presets.</p>
+            </div>
+            <button type="button" class="btn-google-signin" onclick="loginWithGoogle()">
+                <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+                <span>Continue with Google</span>
+            </button>
+        </div>
+    </div>
+    <!-- Quick Add Node Search Popover (Right-Click / Shift+A) -->
+    <div class="quick-node-menu" id="quick-node-menu" onmousedown="event.stopPropagation()" data-hint="Quick Node Search: Type to filter image nodes, use Up/Down arrows, and press Enter to insert.">
+        <div class="quick-search-header">
+            <input type="text" class="quick-search-input" id="quick-node-search" placeholder="Search image node block (Enter to add)..." oninput="filterQuickNodeList()" onkeydown="handleQuickNodeKeydown(event)" data-hint="Filter nodes by name or category (e.g., Resize, Smart Canvas, Multi-Export, Watermark, Duotone).">
+        </div>
+        <div class="quick-search-list" id="quick-node-list"></div>
+    </div>
+    <!-- Command Palette & Keyboard Shortcuts Modal (? or Ctrl/Cmd + K) -->
+    <div class="studio-modal-backdrop" id="studio-modal-backdrop" onmousedown="handleBackdropClick(event)">
+        <div class="studio-modal-card" onmousedown="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
+            <div class="modal-top-bar">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="material-symbols-outlined" style="font-size:17px; color:var(--accent);">keyboard</span>
+                    <strong id="studio-modal-title" style="font-size:0.78rem;">Studio Command Palette &amp; Shortcuts</strong>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <div class="modal-tab-row">
+                        <button class="mini-btn active" id="modal-tab-palette" onclick="switchStudioModalTab('palette')" data-hint="Search and run commands, add nodes, or apply recipes/presets.">Commands <kbd class="keycap">^K</kbd></button>
+                        <button class="mini-btn" id="modal-tab-shortcuts" onclick="switchStudioModalTab('shortcuts')" data-hint="View all keyboard shortcuts in HeinPop Pro Studio.">Shortcuts <kbd class="keycap">?</kbd></button>
+                    </div>
+                    <button class="icon-micro-btn" onclick="closeStudioModal()" data-hint="Close modal (Shortcut: Esc).">
+                        <span class="material-symbols-outlined" style="font-size:15px;">close</span>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-search-wrap" id="modal-search-wrap">
+                <input type="text" class="modal-search-input" id="command-palette-input" placeholder="Type a command, node, recipe, or preset..." oninput="renderCommandPaletteList()" onkeydown="handleCommandPaletteKeydown(event)" data-hint="Search actions, nodes, recipes, and workspace presets.">
+            </div>
+            <div class="modal-scroll-body" id="studio-modal-body"></div>
+        </div>
+    </div>
+    <!-- HeinPop AI Studio Assistant Full Modal (Vercel AI + Firestore Sync) -->
+    <div class="studio-modal-backdrop" id="ai-studio-modal-backdrop" onmousedown="if(event.target.id==='ai-studio-modal-backdrop') closeAIStudioModal()">
+        <div class="studio-modal-card" onmousedown="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+            <div class="modal-top-bar">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="material-symbols-outlined" style="font-size:18px; color:var(--accent);">auto_awesome</span>
+                    <strong id="ai-modal-title" style="font-size:0.8rem;">HeinPop AI Studio Assistant</strong>
+                    <span class="credits-pill-badge" id="modal-credits-badge">-- CR</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <button class="icon-micro-btn" onclick="clearAIChatHistory()" data-hint="Clear conversation history.">Clear Chat</button>
+                    <button class="icon-micro-btn" onclick="closeAIStudioModal()" data-hint="Close AI Studio modal (Shortcut: Esc).">
+                        <span class="material-symbols-outlined" style="font-size:15px;">close</span>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-scroll-body">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span style="font-size:0.65rem; color:var(--text-deep-muted);">Chat with HeinPop AI via Vercel proxy, build multi-node image pipelines, captions, or custom node groups.</span>
+                    <span class="mono" id="ai-sync-indicator" style="font-size:0.58rem; color:var(--status-done);">FIREBASE READY</span>
+                </div>
+                <div class="starter-chip-row">
+                    <button type="button" class="starter-chip" onclick="setModalAIPrompt('Social Campaign Pack: Auto fit, bold promo caption, watermark & 4-platform multi-export')">Social Campaign Pack</button>
+                    <button type="button" class="starter-chip" onclick="setModalAIPrompt('Editorial Duotone Drop: 9:16 story canvas, crimson duotone LUT, rounded corners')">Editorial Duotone Drop</button>
+                    <button type="button" class="starter-chip" onclick="setModalAIPrompt('Client Handover Proof: Border & drop shadow, CLIENT PROOF stamp, batch rename')">Client Handover Proof</button>
+                    <button type="button" class="starter-chip" onclick="setModalAIPrompt('WebP Speed Compression: Resize 1200x1200, optimize WebP 82%, dated filename')">WebP Speed Compression</button>
+                </div>
+                <div class="ai-chat-feed" id="ai-modal-chat-feed"></div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                    <textarea class="config-textarea" id="ai-modal-prompt-input" style="min-height:62px; margin-bottom:0;" placeholder="Ask HeinPop AI or describe an image workflow to build..."></textarea>
+                    <div class="action-btn-row">
+                        <button class="run-workflow-btn" style="padding:0.42rem 0.6rem; font-size:0.68rem;" onclick="runModalAIAction('ai_chat')">
+                            <span class="material-symbols-outlined" style="font-size:15px;">send</span>
+                            <span>Ask AI &amp; Build</span>
+                        </button>
+                        <button class="export-btn" onclick="runModalAIAction('workflow')">
+                            <span class="material-symbols-outlined" style="font-size:14px;">account_tree</span>
+                            <span>Build Graph</span>
+                        </button>
+                        <button class="export-btn" onclick="runModalAIAction('captions')">
+                            <span class="material-symbols-outlined" style="font-size:14px;">subtitles</span>
+                            <span>Captions</span>
+                        </button>
+                        <button class="export-btn" onclick="runModalAIAction('group')">
+                            <span class="material-symbols-outlined" style="font-size:14px;">add_box</span>
+                            <span>+ Group</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Firebase (heinpop-ai) Auth, Firestore Chats/Credits & Vercel AI Bridge -->
+    <script src="app.js"></script>
+    <script src="pipeline-studio_app.js"></script>
+    <script type="module" src="pipeline-studio_firebase-bridge.js"></script>
+</body>
+</html>

@@ -60,12 +60,12 @@ section {
     margin: 0 auto;
 }
 
-.lab-search-container{
+.lab-search-container {
     margin-top: 20px;
     text-align: center;
 }
 
-.lab-search-container input{
+.lab-search-container input {
     padding: 10px 15px; 
     width: 100%; 
     max-width: 400px; 
@@ -75,7 +75,6 @@ section {
     color: var(--text-sub); 
     font-size: 1rem;
 }
-
 
 .navbar, .accordion-item, .threed-btn, footer, .metric-card, .workflow-card {
     transition: background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
@@ -398,9 +397,11 @@ section {
     border-left: 3px solid var(--accent);
     backdrop-filter: blur(5px);
 }
+
 .light-theme .hero-left-subtitle {
     background: rgba(255, 255, 255, 0.7);
 }
+
 .subtitle-label {
     display: block;
     font-size: 0.7rem;
@@ -408,6 +409,7 @@ section {
     letter-spacing: 1.5px;
     color: var(--text-deep-muted);
 }
+
 .subtitle-text {
     font-size: 1.1rem;
     font-weight: 700;
@@ -450,27 +452,39 @@ section {
 }
 
 .cta-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 0.9rem 2.2rem;
     background-color: var(--accent);
     color: #ffffff !important;
     text-decoration: none;
     font-weight: 600;
+    line-height: 1;
     border-radius: 6px;
     box-shadow: 0 4px 15px rgba(238, 28, 75, 0.3);
     transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-button .material-symbols-outlined {
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
 }
 
 .cta-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(238, 28, 75, 0.5);
 }
-.cta-button .arrow-icon{
+
+.cta-button .arrow-icon {
     transform: translateX(0);
     transition: transform 0.5s ease;
 }
 
-.cta-button:hover .arrow-icon{
+.cta-button:hover .arrow-icon {
     transform: translateX(5px);
 }
 
@@ -548,6 +562,7 @@ section {
 .slider-button::before, .slider-button::after {
     content: ''; position: absolute; border: solid #111111; border-width: 0 2px 2px 0; padding: 3px;
 }
+
 .slider-button::before { transform: rotate(135deg); left: 13px; }
 .slider-button::after { transform: rotate(-45deg); right: 13px; }
 
@@ -700,7 +715,6 @@ section {
 .sub-spec { font-size: 0.85rem; color: var(--text-deep-muted); }
 .sub-spec strong { color: var(--accent); }
 
-
 /* ==========================================================
    CLIENT CHANNELS
    ========================================================== */
@@ -722,35 +736,29 @@ section {
     opacity: 0.8;
 }
 
-/* Outer Container */
 .logo-marquee {
     display: flex;
     overflow: hidden;
     user-select: none;
-    gap: 4rem; /* Group နှစ်ခုကြား အကွာအဝေး */
-    
-    /* ဘေးနှစ်ဖက်မှိုနွံ Fade Out Effect */
+    gap: 4rem;
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-/* Inner Moving Group */
 .marquee-group {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    gap: 4rem; /* Logo တစ်ခုနှင့်တစ်ခုကြား အကွာအဝေး */
+    gap: 4rem;
     min-width: 100%;
-    animation: scroll-left 60s linear infinite; /* မြန်/နှေး ကို ဒီမှာ စက္ကန့်ညှိပါ */
+    animation: scroll-left 60s linear infinite;
 }
 
-/* Mouse တင်ထားလျှင် ရပ်စေချင်ပါက ခေါင်းစဉ်ဖြုတ်ပေးနိုင်သည် (Optional) */
 .logo-marquee:hover .marquee-group {
     animation-play-state: paused;
 }
 
-/* Logo Image Styling */
 .marquee-group img {
     height: 35px;
     width: auto;
@@ -768,14 +776,118 @@ section {
     transform: scale(1.1);
 }
 
-/* Seamless Loop Animation */
 @keyframes scroll-left {
     from {
         transform: translateX(0);
     }
     to {
-        transform: translateX(calc(-100% - 4rem)); /* Width + Gap အတွက် ညှိထားခြင်း */
+        transform: translateX(calc(-100% - 4rem));
     }
+}
+
+/* ==========================================================
+   3D NODE BACKGROUND SECTION (ALIGNED & FOREGROUND READY)
+   ========================================================== */
+.studio-bg-nodes-section {
+    position: relative;
+    min-height: 460px;
+    display: block;
+    padding: 6rem 5%;
+    overflow: hidden;
+    background: #0c0e13;
+    color: #f3f4f6;
+}
+
+body.light-theme .studio-bg-nodes-section,
+.light-theme .studio-bg-nodes-section {
+    background: #f3f5f9;
+    color: #111827;
+}
+
+.studio-bg-3d-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.studio-bg-3d-canvas canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.studio-bg-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at 28% 50%,
+        rgba(12, 14, 19, 0.78) 0%,
+        rgba(12, 14, 19, 0.42) 55%,
+        rgba(12, 14, 19, 0.68) 100%
+    );
+}
+
+body.light-theme .studio-bg-vignette,
+.light-theme .studio-bg-vignette {
+    background: radial-gradient(
+        circle at 28% 50%,
+        rgba(243, 245, 249, 0.86) 0%,
+        rgba(243, 245, 249, 0.48) 55%,
+        rgba(243, 245, 249, 0.72) 100%
+    );
+}
+
+.studio-fg-content.max-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding-inline: 0;
+}
+
+.studio-fg-inner {
+    max-width: 640px;
+}
+
+.studio-fg-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ee1c4b;
+    margin-bottom: 0.8rem;
+}
+
+.studio-fg-inner h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.studio-fg-inner p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    opacity: 0.88;
+    margin-bottom: 1.65rem;
+}
+
+.studio-fg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.studio-fg-actions .cta-button {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
 }
 
 /* ==========================================================
@@ -929,7 +1041,6 @@ section {
     transform: scale(1.15);
 }
 
-/* Responsive Handling */
 @media (max-width: 992px) {
     .ai-studio-banner-card {
         grid-template-columns: 1fr;
@@ -1003,6 +1114,11 @@ footer p { font-size: 0.85rem; color: var(--text-deep-muted); margin-bottom: 2re
 }
 
 @media (max-width: 768px) {
+    .studio-bg-nodes-section {
+        min-height: 410px;
+        padding: 4.5rem 5%;
+    }
+
     .menu-toggle { display: block; }
     
     .nav-links {
@@ -1077,7 +1193,6 @@ footer p { font-size: 0.85rem; color: var(--text-deep-muted); margin-bottom: 2re
         display: none !important;
     }
 }
-
 
 /* Game Score / H-Points Widget Style in Navbar */
 #game-score-widget {
