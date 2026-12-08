@@ -338,3 +338,313 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+// ==========================================
+// 9. THREE.JS NODE-STYLE BACKGROUND ANIMATION
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("three-studio-world-mount");
+    const section = document.getElementById("pro-studio-intro");
+
+    if (!container || !section || typeof THREE === "undefined") return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isLightMode = () => document.body.classList.contains("light-theme");
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+        42,
+        Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
+        0.1,
+        100
+    );
+    camera.position.set(0.6, 0.4, 9.5);
+    camera.lookAt(0.8, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    // Lights
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff5eb, 1.2);
+    keyLight.position.set(4, 6, 6);
+    scene.add(keyLight);
+
+    const accentLight = new THREE.PointLight(0xee1c4b, 2.0, 18);
+    accentLight.position.set(2.5, 1.5, 3.5);
+    scene.add(accentLight);
+
+    // Subtle Dot / Node Grid in Background
+    const gridHelper = new THREE.GridHelper(24, 30, 0xee1c4b, 0x262b36);
+    gridHelper.position.set(0, -2.6, -2.5);
+    gridHelper.rotation.x = 0.14;
+    gridHelper.material.transparent = true;
+    gridHelper.material.opacity = 0.22;
+    scene.add(gridHelper);
+
+    const graphGroup = new THREE.Group();
+    scene.add(graphGroup);
+
+    // Helper: Build a Node Plate with Header Strip, Param Bars & Input/Output Port Dots
+    const createNodeMesh = (cfg) => {
+        const group = new THREE.Group();
+        const w = cfg.w || 1.9;
+        const h = cfg.h || 1.25;
+        const d = 0.12;
+
+        // Node body
+        const bodyGeo = new THREE.BoxGeometry(w, h, d);
+        const bodyMat = new THREE.MeshStandardMaterial({
+            color: 0x151821,
+            metalness: 0.45,
+            roughness: 0.35,
+            transparent: true,
+            opacity: 0.88
+        });
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        group.add(body);
+
+        // Node crisp outline
+        const outlineGeo = new THREE.EdgesGeometry(bodyGeo);
+        const outlineMat = new THREE.LineBasicMaterial({
+            color: cfg.accent || 0xee1c4b,
+            transparent: true,
+            opacity: 0.75
+        });
+        group.add(new THREE.LineSegments(outlineGeo, outlineMat));
+
+        // Header bar on top of node
+        const headerGeo = new THREE.BoxGeometry(w * 0.94, 0.2, 0.03);
+        const headerMat = new THREE.MeshStandardMaterial({
+            color: cfg.accent || 0xee1c4b,
+            emissive: cfg.accent || 0xee1c4b,
+            emissiveIntensity: 0.35,
+            roughness: 0.3
+        });
+        const header = new THREE.Mesh(headerGeo, headerMat);
+        header.position.set(0, h * 0.34, d * 0.5 + 0.015);
+        group.add(header);
+
+        // Simulated parameter lines inside node
+        for (let r = 0; r < 2; r++) {
+            const lineGeo = new THREE.BoxGeometry(w * (r === 0 ? 0.72 : 0.52), 0.06, 0.02);
+            const lineMat = new THREE.MeshBasicMaterial({
+                color: 0x9ca3af,
+                transparent: true,
+                opacity: 0.55
+            });
+            const paramLine = new THREE.Mesh(lineGeo, lineMat);
+            paramLine.position.set(-w * 0.08, 0.02 - r * 0.22, d * 0.5 + 0.012);
+            group.add(paramLine);
+        }
+
+        // Input port dot (left) & Output port dot (right)
+        const portGeo = new THREE.SphereGeometry(0.08, 12, 12);
+        const portMat = new THREE.MeshBasicMaterial({ color: cfg.accent || 0xee1c4b });
+
+        if (cfg.hasInput !== false) {
+            const inPort = new THREE.Mesh(portGeo, portMat);
+            inPort.position.set(-w * 0.5, 0, d * 0.5 + 0.02);
+            group.add(inPort);
+        }
+
+        if (cfg.hasOutput !== false) {
+            const outPort = new THREE.Mesh(portGeo, portMat);
+            outPort.position.set(w * 0.5, 0, d * 0.5 + 0.02);
+            group.add(outPort);
+        }
+
+        group.position.set(cfg.x, cfg.y, cfg.z);
+        group.userData = {
+            baseX: cfg.x,
+            baseY: cfg.y,
+            baseZ: cfg.z,
+            phase: cfg.phase || 0,
+            bodyMat,
+            outlineMat
+        };
+
+        return group;
+    };
+
+    // Node layout positioned mostly toward the right/mid-right so left text stays super clean
+    const nodeConfigs = [
+        { x: -0.6, y: 1.25, z: -0.8, w: 1.85, h: 1.15, accent: 0xee1c4b, phase: 0.0, hasInput: true, hasOutput: true },
+        { x: 1.75, y: 0.55, z: -0.2, w: 1.95, h: 1.25, accent: 0xe5a93c, phase: 1.2, hasInput: true, hasOutput: true },
+        { x: 3.95, y: 1.15, z: -0.9, w: 1.85, h: 1.15, accent: 0x38bdf8, phase: 2.1, hasInput: true, hasOutput: true },
+        { x: 1.55, y: -1.25, z: -0.5, w: 1.9, h: 1.2, accent: 0xee1c4b, phase: 3.0, hasInput: true, hasOutput: true },
+        { x: 4.05, y: -0.95, z: -0.1, w: 1.95, h: 1.25, accent: 0x22c55e, phase: 4.1, hasInput: true, hasOutput: false }
+    ];
+
+    const nodes = nodeConfigs.map((cfg) => {
+        const n = createNodeMesh(cfg);
+        graphGroup.add(n);
+        return n;
+    });
+
+    // Connect nodes with curved Bezier wires
+    const wirePairs = [
+        [0, 1],
+        [1, 2],
+        [1, 3],
+        [3, 4],
+        [2, 4]
+    ];
+
+    const wireCurves = [];
+    const wireLines = [];
+
+    const rebuildWires = () => {
+        wireCurves.length = 0;
+        wireLines.forEach((line) => graphGroup.remove(line));
+        wireLines.length = 0;
+
+        wirePairs.forEach(([fromIdx, toIdx], i) => {
+            const a = nodes[fromIdx].position;
+            const b = nodes[toIdx].position;
+            const p0 = new THREE.Vector3(a.x + 0.92, a.y, a.z + 0.06);
+            const p3 = new THREE.Vector3(b.x - 0.92, b.y, b.z + 0.06);
+            const dx = (p3.x - p0.x) * 0.5;
+            const p1 = new THREE.Vector3(p0.x + dx, p0.y + (i % 2 === 0 ? 0.35 : -0.35), p0.z);
+            const p2 = new THREE.Vector3(p3.x - dx, p3.y + (i % 2 === 0 ? -0.35 : 0.35), p3.z);
+
+            const curve = new THREE.CubicBezierCurve3(p0, p1, p2, p3);
+            wireCurves.push(curve);
+
+            const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
+            const mat = new THREE.LineBasicMaterial({
+                color: isLightMode() ? 0x64748b : 0x9ca3af,
+                transparent: true,
+                opacity: isLightMode() ? 0.55 : 0.38
+            });
+            const line = new THREE.Line(geo, mat);
+            graphGroup.add(line);
+            wireLines.push(line);
+        });
+    };
+
+    rebuildWires();
+
+    // Signal packets moving along Bezier wires
+    const packets = wireCurves.map((curve, idx) => {
+        const pGeo = new THREE.SphereGeometry(0.055, 10, 10);
+        const pMat = new THREE.MeshBasicMaterial({
+            color: idx % 2 === 0 ? 0xee1c4b : 0xe5a93c
+        });
+        const mesh = new THREE.Mesh(pGeo, pMat);
+        graphGroup.add(mesh);
+        return { mesh, curve, offset: idx * 0.22, speed: 0.18 + (idx % 3) * 0.04 };
+    });
+
+    // Theme sync
+    const applyThemeToNodes = () => {
+        const light = isLightMode();
+        gridHelper.material.color.setHex(light ? 0xcbd5e1 : 0x262b36);
+        gridHelper.material.opacity = light ? 0.45 : 0.2;
+
+        nodes.forEach((n) => {
+            n.userData.bodyMat.color.setHex(light ? 0xffffff : 0x151821);
+            n.userData.bodyMat.opacity = light ? 0.82 : 0.88;
+        });
+
+        wireLines.forEach((line) => {
+            line.material.color.setHex(light ? 0x64748b : 0x9ca3af);
+            line.material.opacity = light ? 0.55 : 0.38;
+        });
+    };
+
+    applyThemeToNodes();
+
+    const themeObserver = new MutationObserver(applyThemeToNodes);
+    themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+    // Subtle pointer parallax over the section
+    let pointerX = 0;
+    let pointerY = 0;
+
+    section.addEventListener("pointermove", (e) => {
+        const rect = section.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        pointerX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    }, { passive: true });
+
+    section.addEventListener("pointerleave", () => {
+        pointerX = 0;
+        pointerY = 0;
+    });
+
+    const onResize = () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+    };
+    window.addEventListener("resize", onResize);
+
+    let isVisible = true;
+    let rafId = null;
+
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+            isVisible = entries[0]?.isIntersecting ?? true;
+            if (isVisible && !rafId) {
+                rafId = requestAnimationFrame(animate);
+            }
+        }, { threshold: 0.05 });
+        io.observe(section);
+    }
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+        rafId = null;
+        if (!isVisible) return;
+
+        const t = clock.getElapsedTime();
+
+        // Smooth camera / graph drift + subtle parallax
+        const targetRotY = (prefersReducedMotion ? 0 : Math.sin(t * 0.25) * 0.06) + pointerX * 0.08;
+        const targetRotX = (prefersReducedMotion ? 0 : Math.cos(t * 0.2) * 0.03) - pointerY * 0.05;
+
+        graphGroup.rotation.y += (targetRotY - graphGroup.rotation.y) * 0.05;
+        graphGroup.rotation.x += (targetRotX - graphGroup.rotation.x) * 0.05;
+
+        // Floating node animation
+        nodes.forEach((n) => {
+            const { baseX, baseY, baseZ, phase } = n.userData;
+            if (!prefersReducedMotion) {
+                n.position.x = baseX + Math.cos(t * 0.7 + phase) * 0.07;
+                n.position.y = baseY + Math.sin(t * 0.95 + phase) * 0.11;
+                n.position.z = baseZ + Math.sin(t * 0.6 + phase) * 0.08;
+                n.rotation.y = Math.sin(t * 0.5 + phase) * 0.06;
+            }
+        });
+
+        // Update curved wires & moving packets
+        rebuildWires();
+
+        if (!prefersReducedMotion) {
+            packets.forEach((pkt, idx) => {
+                const curve = wireCurves[idx];
+                if (!curve) return;
+                const u = (t * pkt.speed + pkt.offset) % 1;
+                pkt.mesh.position.copy(curve.getPointAt(u));
+            });
+        }
+
+        renderer.render(scene, camera);
+        rafId = requestAnimationFrame(animate);
+    }
+
+    rafId = requestAnimationFrame(animate);
+});
