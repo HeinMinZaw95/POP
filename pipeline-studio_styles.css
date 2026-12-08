@@ -284,11 +284,6 @@
             color: var(--text-main);
             text-decoration: none;
         }
-
-        a.logo_name:hover {
-            color: var(--accent);
-        }
-
         .studio-tag {
             font-size: 0.56rem;
             font-weight: 700;
