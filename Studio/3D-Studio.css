@@ -2,13 +2,16 @@
     --left-w: 280px;
     --right-w: 324px;
     --timeline-h: 152px;
+    --topbar-h: 54px;
+    --font-sans: 'Poppins', 'Be Vietnam Pro', 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
 }
 
 .dark-theme {
@@ -16,7 +19,8 @@
     --bg-secondary: #050505;
     --bg-panel: #111111;
     --bg-elevated: #18181b;
-    --bg-nav: rgba(12, 12, 14, 0.96);
+    --bg-nav: rgba(12, 12, 14, 0.94);
+    --bg-glass: rgba(17, 17, 19, 0.84);
     --text-main: #ffffff;
     --text-sub: rgba(255, 255, 255, 0.74);
     --text-deep-muted: rgba(255, 255, 255, 0.48);
@@ -32,7 +36,8 @@
     --bg-secondary: #ffffff;
     --bg-panel: #ffffff;
     --bg-elevated: #f1f3f5;
-    --bg-nav: rgba(248, 249, 250, 0.96);
+    --bg-nav: rgba(248, 249, 250, 0.94);
+    --bg-glass: rgba(255, 255, 255, 0.86);
     --text-main: #111111;
     --text-sub: #343a40;
     --text-deep-muted: #6c757d;
@@ -59,7 +64,7 @@ html, body {
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
 .studio-topbar {
-    height: 48px;
+    height: var(--topbar-h);
     padding: 0 12px;
     display: flex;
     align-items: center;
@@ -67,7 +72,8 @@ html, body {
     gap: 8px;
     background: var(--bg-nav);
     border-bottom: 1px solid var(--border-alpha);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     position: relative;
     z-index: 40;
     overflow-x: auto;
@@ -81,26 +87,51 @@ html, body {
 }
 
 .studio-brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-weight: 700;
-    font-size: 0.94rem;
+    padding: 4px 10px 4px 6px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-alpha);
     color: var(--text-main);
     white-space: nowrap;
 }
 
-.brand-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
+.brand-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-fallback-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+}
+
+.brand-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-sub);
 }
 
 .mode-pill {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-weight: 700;
+    font-family: var(--font-mono);
     padding: 2px 7px;
     border-radius: 999px;
     background: var(--accent-soft);
@@ -169,7 +200,7 @@ html, body {
 }
 
 .studio-workspace {
-    height: calc(100% - 48px - var(--timeline-h) - 6px);
+    height: calc(100% - var(--topbar-h) - var(--timeline-h) - 6px);
     width: 100%;
     display: flex;
     position: relative;
@@ -199,9 +230,6 @@ html, body {
     display: none;
 }
 
-/* ==========================================================
-   FLEXIBLE PANEL SPLITTERS (DRAG RESIZERS)
-   ========================================================== */
 .panel-resizer {
     background: var(--border-alpha);
     flex-shrink: 0;
@@ -296,6 +324,7 @@ html, body {
     border-radius: 7px;
     padding: 4px 7px;
     font-size: 0.74rem;
+    font-family: var(--font-mono);
     outline: none;
 }
 
@@ -310,7 +339,12 @@ html, body {
     font-size: 0.72rem;
     color: var(--text-sub);
 }
-.slider-label span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text-main); }
+.slider-label span:last-child {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text-main);
+}
 
 input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 input[type="color"] { width: 28px; height: 20px; border: 1px solid var(--border-alpha); border-radius: 5px; background: transparent; cursor: pointer; }
@@ -340,8 +374,17 @@ input[type="color"] { width: 28px; height: 20px; border: 1px solid var(--border-
     gap: 6px;
 }
 
-.viewport-stage { flex: 1; height: 100%; min-width: 120px; position: relative; background: var(--bg-primary); }
-#three-canvas { width: 100%; height: 100%; display: block; }
+.viewport-stage {
+    flex: 1;
+    height: 100%;
+    min-width: 120px;
+    position: relative;
+    background-color: var(--bg-primary);
+    background-image: radial-gradient(var(--border-alpha) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+#three-canvas { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
 
 .vp-overlay-top {
     position: absolute;
@@ -352,13 +395,14 @@ input[type="color"] { width: 28px; height: 20px; border: 1px solid var(--border-
 
 .vp-pill {
     pointer-events: auto;
-    background: var(--bg-nav);
+    background: var(--bg-glass);
     border: 1px solid var(--border-alpha);
     color: var(--text-sub);
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 0.72rem;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     white-space: nowrap;
 }
 .vp-pill strong { color: var(--accent); }
@@ -389,15 +433,14 @@ input[type="color"] { width: 28px; height: 20px; border: 1px solid var(--border-
 }
 .ins-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-soft); }
 
-/* ==========================================================
-   PROFESSIONAL TIMELINE & DOPE SHEET DOCK
-   ========================================================== */
 .timeline-dock {
     height: var(--timeline-h);
     min-height: 92px;
     max-height: 55vh;
     padding: 6px 12px 8px;
     background: var(--bg-nav);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -557,6 +600,7 @@ input[type="color"] { width: 28px; height: 20px; border: 1px solid var(--border-
     border-bottom: 1px solid var(--border-alpha);
     position: relative;
     font-size: 0.62rem;
+    font-family: var(--font-mono);
     color: var(--text-deep-muted);
     overflow: hidden;
     cursor: ew-resize;
@@ -679,7 +723,7 @@ input[type="color"] { width: 28px; height: 20px; border: 1px solid var(--border-
 
 .export-textarea {
     width: 100%; min-height: 290px; flex: 1; background: var(--bg-secondary);
-    color: var(--text-main); border: none; padding: 12px; font-family: Consolas, Monaco, monospace;
+    color: var(--text-main); border: none; padding: 12px; font-family: var(--font-mono);
     font-size: 0.78rem; resize: none; outline: none;
 }
 
