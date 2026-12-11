@@ -1,0 +1,635 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js Scene & Keyframe Studio — HeinPop</title>
+
+  <meta name="description" content="Create 3D scenes, edit meshes and materials, set keyframes, and export GLB or Three.js code in your browser. Built with Three.js by HeinPop." />
+  <meta name="keywords" content="Three.js Scene & Keyframe Studio, Three.js 3D editor, 3D keyframe animation, browser 3D modeling, sculpt 3D online, GLB exporter, HeinPop" />
+  <meta name="author" content="HeinPop" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://heinpop.xyz/3D_Studio.html" />
+  <meta name="google-site-verification" content="HY9HbENiVSk6F7LhIHKzQdf1Nq-7w1SPKz8-RwDo0sU" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heinpop.xyz/3D_Studio.html" />
+  <meta property="og:title" content="Three.js Scene & Keyframe Studio — HeinPop" />
+  <meta property="og:description" content="Create 3D scenes, edit meshes and materials, set keyframes, and export GLB or Three.js code in your browser. Built with Three.js by HeinPop." />
+  <meta property="og:image" content="https://heinpop.xyz/img/Normal.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://heinpop.xyz/3D_Studio.html" />
+  <meta name="twitter:title" content="Three.js Scene & Keyframe Studio — HeinPop" />
+  <meta name="twitter:description" content="Create 3D scenes, edit meshes and materials, set keyframes, and export GLB or Three.js code in your browser. Built with Three.js by HeinPop." />
+  <meta name="twitter:image" content="https://heinpop.xyz/img/Normal.jpg" />
+
+  <link rel="icon" type="image/x-icon" href="img/logo.svg" />
+  <link rel="stylesheet" href="Studio/3D-Studio.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Three.js Scene & Keyframe Studio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://heinpop.xyz/3D_Studio.html",
+    "image": "https://heinpop.xyz/img/Normal.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Hein Min Zaw (HeinPop)",
+      "email": "hello@heinpop.xyz"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Browser-based 3D scene builder, mesh and sculpt editor, keyframe animation timeline, and GLB or Three.js code exporter built with Three.js."
+  }
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="dark-theme">
+
+  <!-- Hidden File Inputs -->
+  <input id="input-load-json" type="file" accept=".json,application/json" style="display:none;" />
+  <input id="input-model-file" type="file" accept=".glb,.gltf,.obj,.fbx" style="display:none;" />
+  <input id="input-tex-map" type="file" accept="image/*" style="display:none;" />
+  <input id="input-tex-roughness" type="file" accept="image/*" style="display:none;" />
+  <input id="input-tex-normal" type="file" accept="image/*" style="display:none;" />
+  <input id="input-hdri-file" type="file" accept=".hdr,.exr" style="display:none;" />
+
+  <!-- TOP TOOLBAR -->
+  <header class="studio-topbar">
+    <div class="topbar-group">
+      <button id="btn-toggle-left" class="studio-btn" title="Left panel ဖွင့်/ပိတ်">☰ Objects</button>
+
+      <div class="studio-brand">
+        <span class="brand-dot"></span>
+        <span>3D_Studio</span>
+        <span id="mode-badge" class="mode-pill">PRO</span>
+      </div>
+
+      <div class="seg-group" title="Object = ပုံတစ်ခုလုံး ရွှေ့/ပြင် | Edit = Vertex/Face Modeling & Sculpt">
+        <button id="btn-mode-object" class="studio-btn active">Object</button>
+        <button id="btn-mode-edit" class="studio-btn">Edit / Model</button>
+      </div>
+      <span id="edit-mode-status" class="vp-pill" style="padding:2px 8px;font-size:0.68rem;">Object Mode</span>
+
+      <div class="seg-group" title="Gizmo Tools">
+        <button id="tool-translate" class="studio-btn active" title="ရွှေ့ရန် (W / G)">Move</button>
+        <button id="tool-rotate" class="studio-btn" title="လှည့်ရန် (E)">Rotate</button>
+        <button id="tool-scale" class="studio-btn" title="ချဲ့/ချုံ့ရန် (R / S)">Scale</button>
+      </div>
+
+      <button id="btn-undo" class="studio-btn" disabled title="နောက်ပြန်ဆုတ် (Ctrl+Z)">↶ Undo</button>
+      <button id="btn-redo" class="studio-btn" disabled title="ရှေ့ပြန်သွား (Ctrl+Y)">↷ Redo</button>
+    </div>
+
+    <div class="topbar-group">
+      <button id="btn-reset-layout" class="studio-btn" title="Window အရွယ်အစားများ မူလအတိုင်း ပြန်ထားရန်">Reset Layout</button>
+      <button id="btn-upload-model" class="studio-btn" title="3D Model ထည့်ရန်">+ Model</button>
+      <button id="btn-save-json" class="studio-btn" title="JSON သိမ်းရန်">Save</button>
+      <button id="btn-load-json" class="studio-btn" title="JSON ဖွင့်ရန်">Load</button>
+      <button id="btn-export-glb" class="studio-btn accent-outline" title=".glb ဖိုင်အဖြစ် ထုတ်ရန်">Export .GLB</button>
+      <button id="btn-open-export" class="studio-btn active" title="Three.js Code ထုတ်ရန်">Export Code</button>
+      <button id="btn-theme-toggle" class="studio-btn" title="Dark / Light Theme">☀ / 🌙</button>
+      <button id="btn-kids-mode" class="studio-btn" title="လွယ်ကူသော Mode">Kids</button>
+      <button id="btn-toggle-right" class="studio-btn" title="Inspector ဖွင့်/ပိတ်">Inspector</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="studio-workspace">
+
+    <!-- LEFT DRAWER -->
+    <aside id="left-panel" class="side-drawer">
+      <div class="drawer-scroll">
+        <div class="beginner-tip">
+          <strong>Modeling & Animation လမ်းညွှန်:</strong> <b>Tab</b> နှိပ်ပြီး Edit Mode ဝင်ပါ။ Vertex (အစက်) သို့မဟုတ် Face (မျက်နှာပြင်) ရွေးပြီး Gizmo နဲ့ ဆွဲရွှေ့တာ၊ <b>Extrude</b>၊ <b>Inset</b>၊ <b>Bevel</b>၊ <b>Mirror X</b> နဲ့ <b>Sculpt Brush</b> တွေကို သုံးနိုင်ပါတယ်။
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title"><span>3D ပုံ & Null ထည့်ရန်</span><span>Shift+A</span></div>
+          <div class="grid-2">
+            <button data-add-shape="box" class="studio-btn add-shape-btn">▪ Box (တုံး)</button>
+            <button data-add-shape="sphere" class="studio-btn add-shape-btn">● Sphere (ဘောလုံး)</button>
+            <button data-add-shape="cylinder" class="studio-btn add-shape-btn">⬭ Cylinder</button>
+            <button data-add-shape="cone" class="studio-btn add-shape-btn">▲ Cone (ကတော့)</button>
+            <button data-add-shape="torus" class="studio-btn add-shape-btn">◎ Torus (ကွင်း)</button>
+            <button data-add-shape="torusknot" class="studio-btn add-shape-btn">✳ Knot (လိမ်ကွင်း)</button>
+            <button data-add-shape="lathe" class="studio-btn add-shape-btn">🏺 Vase (အိုး)</button>
+            <button data-add-shape="plane" class="studio-btn add-shape-btn">▭ Plane (ပြင်ညီ)</button>
+          </div>
+          <button id="btn-add-null" class="studio-btn accent-outline" style="justify-content:center;">⊕ Add Camera Null</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title"><span>အလင်းရောင် (Light) ထည့်ရန်</span></div>
+          <div class="grid-3">
+            <button data-add-light="directional" class="studio-btn add-light-btn">☀ Sun/Dir</button>
+            <button data-add-light="point" class="studio-btn add-light-btn">✦ Point</button>
+            <button data-add-light="spot" class="studio-btn add-light-btn">🔦 Spot</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title"><span>အတိုင်းအတာနဲ့ ပုံဖန်တီးရန်</span></div>
+          <div class="grid-2">
+            <select id="builder-type" class="studio-select">
+              <option value="box">Box</option>
+              <option value="sphere">Sphere</option>
+              <option value="cylinder">Cylinder</option>
+              <option value="cone">Cone</option>
+              <option value="torus">Torus</option>
+              <option value="torusknot">Torus Knot</option>
+              <option value="lathe">Lathe Vase</option>
+              <option value="plane">Plane</option>
+            </select>
+            <input id="builder-name" type="text" placeholder="အမည် (Optional)" class="studio-input" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label"><span>Radius</span><span id="val-builder-radius">1.00</span></div>
+            <input id="builder-radius" type="range" min="0.2" max="3" step="0.05" value="1" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label"><span>Height</span><span id="val-builder-height">1.20</span></div>
+            <input id="builder-height" type="range" min="0.2" max="4" step="0.05" value="1.2" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label"><span>Segments</span><span id="val-builder-segments">32</span></div>
+            <input id="builder-segments" type="range" min="4" max="96" step="2" value="32" />
+          </div>
+          <button id="btn-create-custom" class="studio-btn accent-outline" style="justify-content:center;">+ ဖန်တီးမည်</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>Scene ထဲက အရာများ</span>
+            <span id="scene-count" style="color:var(--accent);">0</span>
+          </div>
+          <div id="scene-list" class="scene-list"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btn-duplicate" class="studio-btn" disabled>Copy</button>
+        <button id="btn-focus" class="studio-btn" disabled>Focus</button>
+        <button id="btn-delete" class="studio-btn danger-btn" disabled>Delete</button>
+      </div>
+    </aside>
+
+    <!-- LEFT SPLITTER -->
+    <div id="resizer-left" class="panel-resizer vertical" title="Drag to resize Left Panel"></div>
+
+    <!-- CENTER 3D VIEWPORT -->
+    <main id="viewport-container" class="viewport-stage">
+      <canvas id="three-canvas"></canvas>
+
+      <div class="vp-overlay-top">
+        <div class="vp-pill">
+          ရွေးထားတာ: <strong id="selected-label">No Selection</strong>
+          <span id="submesh-badge" style="margin-left:6px;opacity:0.8;"></span>
+          <span id="sculpt-brush-badge" class="sculpt-badge" style="display:none;"></span>
+        </div>
+
+        <div class="vp-actions">
+          <button id="btn-toggle-grid" class="studio-btn active">Grid</button>
+          <button id="btn-toggle-wire-overlay" class="studio-btn" title="Mesh Wireframe Overlay ပြ/ဖျောက်">Wire</button>
+          <button id="btn-toggle-cam-path" class="studio-btn active">Cam Path</button>
+          <button id="btn-turntable" class="studio-btn">Turntable</button>
+          <button id="btn-reset-camera" class="studio-btn">Reset Cam</button>
+        </div>
+      </div>
+
+      <div id="drop-overlay" class="drop-overlay">
+        <div style="font-size:28px;">📥</div>
+        <div style="font-size:0.9rem;font-weight:700;">Model (.glb/.gltf/.obj/.fbx), HDRI (.hdr/.exr), သို့မဟုတ် ပုံဖိုင် ချပေးပါ</div>
+      </div>
+
+      <!-- Kids / Beginner Guided Panel -->
+      <div id="kids-learning-panel" class="kids-floating-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.82rem;color:var(--accent);">🎨 Easy / Kids Builder</strong>
+          <button id="kids-panel-close" class="studio-btn" style="padding:2px 7px;">✕</button>
+        </div>
+        <div class="beginner-tip" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:2px;">
+            <span id="kids-lesson-title">Build a little robot!</span>
+            <span id="kids-lesson-progress">1 / 3</span>
+          </div>
+          <div id="kids-lesson-text">Add a cube for the body, a sphere for the head, then pick bright colors.</div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;">
+            <button id="kids-lesson-prev" class="studio-btn" style="padding:2px 7px;font-size:0.7rem;">← Prev</button>
+            <button id="kids-lesson-next" class="studio-btn" style="padding:2px 7px;font-size:0.7rem;">Next →</button>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <button data-kids-shape="box" class="studio-btn">+ Cube</button>
+          <button data-kids-shape="sphere" class="studio-btn">+ Ball</button>
+          <button data-kids-shape="cylinder" class="studio-btn">+ Tower</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:6px;">
+          <button data-kids-color="#ff595e" style="width:26px;height:26px;border-radius:50%;background:#ff595e;border:2px solid #fff;cursor:pointer;"></button>
+          <button data-kids-color="#ffca3a" style="width:26px;height:26px;border-radius:50%;background:#ffca3a;border:2px solid #fff;cursor:pointer;"></button>
+          <button data-kids-color="#8ac926" style="width:26px;height:26px;border-radius:50%;background:#8ac926;border:2px solid #fff;cursor:pointer;"></button>
+          <button data-kids-color="#1982c4" style="width:26px;height:26px;border-radius:50%;background:#1982c4;border:2px solid #fff;cursor:pointer;"></button>
+          <button data-kids-color="#EE1C4B" style="width:26px;height:26px;border-radius:50%;background:#EE1C4B;border:2px solid #fff;cursor:pointer;"></button>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SPLITTER -->
+    <div id="resizer-right" class="panel-resizer vertical" title="Drag to resize Right Inspector"></div>
+
+    <!-- RIGHT INSPECTOR DRAWER -->
+    <aside id="right-panel" class="side-drawer right-drawer">
+      <div class="inspector-tabs">
+        <button data-tab="object" class="ins-tab-btn active">Object & Model</button>
+        <button data-tab="material" class="ins-tab-btn">Material & Tex</button>
+        <button data-tab="world" class="ins-tab-btn">World & Cam</button>
+      </div>
+
+      <div class="drawer-scroll">
+        <section id="tab-object" class="inspector-tab" style="display:flex;flex-direction:column;gap:10px;">
+          <div id="no-selection-card" class="panel-card" style="text-align:center;color:var(--text-deep-muted);font-size:0.76rem;">
+            3D ပုံ သို့မဟုတ် Null တစ်ခုကို ရွေးပေးပါ။
+          </div>
+
+          <div id="object-props-card" style="display:none;flex-direction:column;gap:10px;">
+            <div class="panel-card">
+              <div class="panel-title"><span>အမည် & မြင်ကွင်း</span></div>
+              <div style="display:flex;gap:6px;">
+                <input id="prop-name" type="text" class="studio-input" />
+                <button id="prop-visible" class="studio-btn">Visible</button>
+              </div>
+              <div id="submesh-selector-wrap" style="display:none;flex-direction:column;gap:4px;">
+                <span class="slider-label"><span>Model ထဲက အစိတ်အပိုင်း (Sub-Mesh)</span></span>
+                <select id="submesh-select" class="studio-select"></select>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title"><span>Position (X, Y, Z)</span><button id="btn-reset-pos" class="studio-btn" style="padding:2px 6px;font-size:0.68rem;">Reset</button></div>
+              <div class="grid-3">
+                <input id="pos-x" type="number" step="0.1" class="studio-input" />
+                <input id="pos-y" type="number" step="0.1" class="studio-input" />
+                <input id="pos-z" type="number" step="0.1" class="studio-input" />
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title"><span>Rotation (°)</span><button id="btn-reset-rot" class="studio-btn" style="padding:2px 6px;font-size:0.68rem;">Reset</button></div>
+              <div class="grid-3">
+                <input id="rot-x" type="number" step="5" class="studio-input" />
+                <input id="rot-y" type="number" step="5" class="studio-input" />
+                <input id="rot-z" type="number" step="5" class="studio-input" />
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title">
+                <span>Scale (X, Y, Z)</span>
+                <div style="display:flex;gap:4px;">
+                  <button id="btn-lock-scale-xyz" class="studio-btn active" style="padding:2px 6px;font-size:0.68rem;" title="X, Y, Z တစ်ပြိုင်နက် ညှိရန်">Lock XYZ</button>
+                  <button id="btn-reset-scale" class="studio-btn" style="padding:2px 6px;font-size:0.68rem;">Reset</button>
+                </div>
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Uniform Scale (All Axes)</span><span id="val-scale-uniform">1.00</span></div>
+                <input id="scale-uniform" type="range" min="0.05" max="4" step="0.01" value="1" />
+              </div>
+              <div class="grid-3">
+                <input id="scale-x" type="number" step="0.1" min="0.01" class="studio-input" title="Scale X" />
+                <input id="scale-y" type="number" step="0.1" min="0.01" class="studio-input" title="Scale Y" />
+                <input id="scale-z" type="number" step="0.1" min="0.01" class="studio-input" title="Scale Z" />
+              </div>
+            </div>
+
+            <div id="light-props-section" class="panel-card" style="display:none;">
+              <div class="panel-title"><span>Light ချိန်ညှိရန်</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
+                <span>အလင်းရောင် အရောင်</span>
+                <input id="light-color" type="color" value="#fff3d1" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Intensity</span><span id="val-light-intensity">2.20</span></div>
+                <input id="light-intensity" type="range" min="0" max="15" step="0.1" value="2.2" />
+              </div>
+            </div>
+
+            <!-- 3D MESH MODELING PANEL (VERTEX / FACE EDITING) -->
+            <div class="panel-card">
+              <div class="panel-title">
+                <span>3D Modeling (Edit Mode)</span>
+                <span id="selection-stats-badge" style="color:var(--accent);font-size:0.66rem;">0 sel</span>
+              </div>
+
+              <div class="seg-group" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);">
+                <button data-select-level="vertex" class="studio-btn select-level-btn active" style="justify-content:center;" title="Vertex တစ်ခုချင်း/အစုလိုက် ရွေးပြင်ရန် (1)">● Vertex</button>
+                <button data-select-level="face" class="studio-btn select-level-btn" style="justify-content:center;" title="Face (Triangle) ရွေးပြီး Extrude/Move လုပ်ရန် (2)">▲ Face</button>
+                <button data-select-level="loop" class="studio-btn select-level-btn" style="justify-content:center;" title="Y-Height Ring အလိုက် ရွေးရန် (3)">◎ Ring</button>
+              </div>
+
+              <div class="grid-3">
+                <button id="btn-sel-grow" class="studio-btn" title="Selection ကို ချဲ့ရန် (+)">+ Grow</button>
+                <button id="btn-sel-all" class="studio-btn" title="အကုန်ရွေးရန် (A)">Select All</button>
+                <button id="btn-sel-clear" class="studio-btn" title="Selection ဖြုတ်ရန်">Clear</button>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label"><span>Soft Selection Radius</span><span id="val-soft-radius">0.00</span></div>
+                <input id="soft-select-radius" type="range" min="0" max="2.5" step="0.05" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label"><span>Extrude / Inset Amount</span><span id="val-model-amount">0.20</span></div>
+                <input id="model-op-amount" type="range" min="-0.8" max="1.2" step="0.02" value="0.20" />
+              </div>
+
+              <div class="grid-2">
+                <button id="btn-model-extrude" class="studio-btn accent-outline" title="ရွေးထားသော Face များကို အပြင်/အတွင်း ဆွဲထုတ်ရန် (Alt+E)">⬆ Extrude Sel</button>
+                <button id="btn-model-inset" class="studio-btn accent-outline" title="ရွေးထားသော Face များကို အတွင်းဘက် ဘောင်ခတ်ရန်">▣ Inset Face</button>
+                <button id="btn-model-bevel" class="studio-btn" title="ရွေးထားသော Vertex/Face ထောင့်ချိုးရန်">◩ Bevel / Chamfer</button>
+                <button id="btn-model-smooth-sel" class="studio-btn" title="ရွေးထားသော အစိတ်အပိုင်းကို ညှိရန်">≈ Smooth Sel</button>
+                <button id="btn-model-mirror-x" class="studio-btn" title="X ဝင်ရိုးအတိုင်း ဘယ်/ညာ ညီအောင် ကူးရန်">⇄ Mirror X</button>
+                <button id="btn-model-merge-center" class="studio-btn" title="ရွေးထားသော Vertex များကို အလယ်တစ်点တည်း ပေါင်းရန်">⌖ Merge Center</button>
+              </div>
+
+              <div class="grid-2">
+                <button id="btn-subdivide-mesh" class="studio-btn" title="Mesh ကို ထပ်ခွဲပြီး detail တိုးရန်">⊞ Subdivide</button>
+                <button id="btn-extrude-faces" class="studio-btn" title="Face အားလုံးကို ဖောင်းထုတ်ရန်">⇕ Shell Push</button>
+                <button id="btn-flip-normals" class="studio-btn">Flip Normals</button>
+                <button id="btn-reset-geometry" class="studio-btn">Reset Mesh</button>
+              </div>
+            </div>
+
+            <!-- PRO SCULPT PANEL -->
+            <div class="panel-card">
+              <div class="panel-title">
+                <span>Interactive Sculpt Brushes</span>
+                <button id="btn-sculpt-brush-off" class="studio-btn" style="padding:2px 6px;font-size:0.66rem;">Orbit/Gizmo</button>
+              </div>
+              <div class="grid-3">
+                <button data-sculpt-brush="draw" class="studio-btn sculpt-brush-btn" title="မျက်နှာပြင်ကို ဆွဲထုတ်ရန်">✎ Draw</button>
+                <button data-sculpt-brush="pinch" class="studio-btn sculpt-brush-btn" title="အတွင်းဘက် ဆွဲသွင်း/စုစည်းရန်">◈ Pinch</button>
+                <button data-sculpt-brush="smooth" class="studio-btn sculpt-brush-btn" title="ညက်ညောစေရန်">≋ Smooth</button>
+                <button data-sculpt-brush="flatten" class="studio-btn sculpt-brush-btn" title="မျက်နှာပြင် ညီစေရန်">▬ Flatten</button>
+                <button data-sculpt-brush="grab" class="studio-btn sculpt-brush-btn" title="ဆွဲရွှေ့ပုံသွင်းရန်">✋ Grab</button>
+                <label style="display:flex;align-items:center;justify-content:center;gap:4px;font-size:0.68rem;cursor:pointer;background:var(--bg-elevated);border:1px solid var(--border-alpha);border-radius:7px;padding:3px;">
+                  <input id="sculpt-symmetry-x" type="checkbox" checked />
+                  <span>Sym X</span>
+                </label>
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Brush Radius</span><span id="val-sculpt-radius">0.65</span></div>
+                <input id="sculpt-radius" type="range" min="0.15" max="2.5" step="0.05" value="0.65" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Brush / Deform Strength</span><span id="val-sculpt-strength">0.12</span></div>
+                <input id="sculpt-strength" type="range" min="0.01" max="0.6" step="0.01" value="0.12" />
+              </div>
+              <div class="grid-2">
+                <button id="btn-sculpt-inflate" class="studio-btn">ဖောင်းစေ (Inflate)</button>
+                <button id="btn-sculpt-pinch" class="studio-btn">ချိုင့်စေ (Pinch)</button>
+                <button id="btn-sculpt-noise" class="studio-btn">လှိုင်းတွန့် (Noise)</button>
+                <button id="btn-sculpt-twist" class="studio-btn">လိမ်စေ (Twist)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-material" class="inspector-tab" style="display:none;flex-direction:column;gap:10px;">
+          <div id="no-material-card" class="panel-card" style="text-align:center;color:var(--text-deep-muted);font-size:0.76rem;">
+            Mesh ရှိသော အရာတစ်ခုကို ရွေးပေးပါ။
+          </div>
+
+          <div id="material-props-card" style="display:none;flex-direction:column;gap:10px;">
+            <div class="panel-card">
+              <div class="panel-title"><span>Quick Material Presets</span></div>
+              <div class="grid-2">
+                <button data-mat-preset="gold" class="studio-btn mat-preset-btn">✨ Luxury Gold</button>
+                <button data-mat-preset="chrome" class="studio-btn mat-preset-btn">🪞 Brushed Metal</button>
+                <button data-mat-preset="glass" class="studio-btn mat-preset-btn">💎 Clear Glass</button>
+                <button data-mat-preset="clay" class="studio-btn mat-preset-btn">🏺 Matte Clay</button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title"><span>Material Properties</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
+                <span>Base Color</span>
+                <input id="mat-color" type="color" value="#EE1C4B" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Metalness</span><span id="val-mat-metalness">0.25</span></div>
+                <input id="mat-metalness" type="range" min="0" max="1" step="0.01" value="0.25" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Roughness</span><span id="val-mat-roughness">0.35</span></div>
+                <input id="mat-roughness" type="range" min="0" max="1" step="0.01" value="0.35" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Clearcoat</span><span id="val-mat-clearcoat">0.10</span></div>
+                <input id="mat-clearcoat" type="range" min="0" max="1" step="0.01" value="0.1" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Opacity (0.00 - 1.00)</span><span id="val-mat-opacity">1.00</span></div>
+                <input id="mat-opacity" type="range" min="0" max="1" step="0.01" value="1" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
+                <span>Emissive</span>
+                <input id="mat-emissive" type="color" value="#000000" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>Emissive Intensity</span><span id="val-mat-emissive-intensity">0.00</span></div>
+                <input id="mat-emissive-intensity" type="range" min="0" max="5" step="0.05" value="0" />
+              </div>
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;cursor:pointer;">
+                <span>Wireframe</span>
+                <input id="mat-wireframe" type="checkbox" />
+              </label>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-title"><span>Image Textures</span></div>
+              <div class="grid-3">
+                <button id="btn-tex-map" class="studio-btn">Color Map</button>
+                <button id="btn-tex-roughness" class="studio-btn">Rough Map</button>
+                <button id="btn-tex-normal" class="studio-btn">Normal Map</button>
+              </div>
+              <div class="slider-row">
+                <div class="slider-label"><span>UV Repeat</span><span id="val-uv-repeat">1.00x</span></div>
+                <input id="input-uv-repeat" type="range" min="0.25" max="10" step="0.25" value="1" />
+              </div>
+              <button id="btn-clear-textures" class="studio-btn">Texture များ ရှင်းမည်</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-world" class="inspector-tab" style="display:none;flex-direction:column;gap:10px;">
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>Camera Null & Tracking</span>
+              <button id="btn-create-null-insp" class="studio-btn accent-outline" style="padding:2px 6px;font-size:0.68rem;">+ New Null</button>
+            </div>
+            <select id="cam-target-select" class="studio-select" title="Camera ကြည့်မည့် Null / Object"></select>
+            <div class="grid-2">
+              <label style="display:flex;align-items:center;gap:5px;font-size:0.73rem;cursor:pointer;">
+                <input id="cam-track-enabled" type="checkbox" checked />
+                <span>Track Target</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:5px;font-size:0.73rem;cursor:pointer;">
+                <input id="cam-null-visible" type="checkbox" checked />
+                <span>Show Null</span>
+              </label>
+            </div>
+            <button id="btn-select-cam-null" class="studio-btn" style="justify-content:center;">Select Active Null</button>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title"><span>World & Lighting</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
+              <span>နောက်ခံအရောင်</span>
+              <input id="world-bg-color" type="color" value="#0a0a0a" />
+            </div>
+            <div class="grid-2">
+              <button id="btn-upload-hdri" class="studio-btn accent-outline">+ HDR / EXR</button>
+              <button id="btn-clear-hdri" class="studio-btn">Reset Studio</button>
+            </div>
+            <label style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;cursor:pointer;">
+              <span>HDRI နောက်ခံပြရန်</span>
+              <input id="world-hdri-bg" type="checkbox" />
+            </label>
+            <div class="slider-row">
+              <div class="slider-label"><span>Env Intensity</span><span id="val-env-intensity">1.00</span></div>
+              <input id="world-env-intensity" type="range" min="0" max="4" step="0.05" value="1" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Exposure</span><span id="val-exposure">1.10</span></div>
+              <input id="world-exposure" type="range" min="0.2" max="3" step="0.05" value="1.1" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Key Light</span><span id="val-key-light">2.40</span></div>
+              <input id="world-key-light" type="range" min="0" max="8" step="0.1" value="2.4" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Ambient Light</span><span id="val-ambient-light">0.55</span></div>
+              <input id="world-ambient-light" type="range" min="0" max="3" step="0.05" value="0.55" />
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title"><span>Camera Keyframe Controls</span></div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Camera FOV</span><span id="val-cam-fov">45°</span></div>
+              <input id="world-cam-fov" type="range" min="20" max="90" step="1" value="45" />
+            </div>
+            <div class="grid-2">
+              <button id="btn-add-cam-key" class="studio-btn accent-outline">+ Cam Key (C)</button>
+              <button id="btn-key-all" class="studio-btn">+ Key All</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TIMELINE SPLITTER -->
+  <div id="resizer-timeline" class="panel-resizer horizontal" title="Drag to resize Timeline height"></div>
+
+  <!-- PROFESSIONAL TIMELINE & DOPE SHEET DOCK -->
+  <footer class="timeline-dock">
+    <div class="timeline-toolbar">
+      <div class="timeline-group">
+        <button id="btn-anim-rewind" class="studio-btn" title="Frame 0">⏮</button>
+        <button id="btn-prev-key" class="studio-btn" title="ရှေ့ Keyframe သို့ ([)">◀</button>
+        <button id="btn-anim-play" class="studio-btn active" title="Play / Pause (Space)">
+          <span id="anim-play-icon">▶</span>
+          <span id="anim-play-label">Play</span>
+        </button>
+        <button id="btn-next-key" class="studio-btn" title="နောက် Keyframe သို့ (])">▶|</button>
+        <button id="btn-anim-loop" class="studio-btn active" title="Loop Playback">↻ Loop</button>
+        <button id="btn-auto-key" class="studio-btn" title="Auto Keyframe on Transform">⏺ AutoKey</button>
+
+        <span style="font-size:0.73rem;font-weight:700;white-space:nowrap;">
+          F: <span id="anim-frame-display" style="color:var(--accent);">0</span> /
+          <input id="anim-total-frames" type="number" min="10" max="2000" value="120" class="studio-input" style="width:54px;padding:2px 5px;display:inline-block;" title="Total Frames" />
+        </span>
+
+        <span style="font-size:0.72rem;color:var(--text-sub);">FPS</span>
+        <input id="anim-fps" type="number" min="1" max="120" value="24" class="studio-input" style="width:46px;padding:2px 5px;" />
+
+        <select id="anim-easing" class="studio-select" style="width:104px;padding:2px 6px;" title="Keyframe Interpolation">
+          <option value="linear">Linear</option>
+          <option value="easeIn">Ease In</option>
+          <option value="easeOut">Ease Out</option>
+          <option value="easeInOut" selected>Ease In-Out</option>
+        </select>
+
+        <span id="anim-key-count" class="vp-pill" style="padding:2px 8px;font-size:0.68rem;">0 keys</span>
+      </div>
+
+      <div class="timeline-group">
+        <button id="btn-keyframe-add" class="studio-btn accent-outline" title="Object/Null Keyframe ထည့်ရန် (I)">+ Obj Key</button>
+        <button id="btn-keyframe-cam" class="studio-btn" title="Camera Keyframe ထည့်ရန် (C)">+ Cam Key</button>
+
+        <div class="dropdown-wrap">
+          <button id="btn-kf-dropdown" class="studio-btn" title="Keyframe Tools Dropdown">▾ Keyframe Menu</button>
+          <div id="kf-dropdown-menu" class="dropdown-menu">
+            <button id="dd-copy-key" class="dropdown-item"><span>Copy Keyframe</span><span>Ctrl+C</span></button>
+            <button id="dd-paste-key" class="dropdown-item" disabled><span>Paste Keyframe</span><span>Ctrl+V</span></button>
+            <button id="dd-key-all" class="dropdown-item"><span>+ Key Obj & Cam</span><span>All</span></button>
+            <div class="dropdown-divider"></div>
+            <button id="dd-track-scope" class="dropdown-item"><span>Track View: Selected</span><span id="dd-scope-label">Sel</span></button>
+            <button id="dd-clear-selected-keys" class="dropdown-item danger"><span>Clear Selected Keys</span><span>Del All</span></button>
+            <button id="dd-delete-key" class="dropdown-item danger"><span>Delete Key @ Frame</span><span>Shift+Del</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dope Sheet Body -->
+    <div class="timeline-body">
+      <div id="timeline-lanes-sidebar" class="timeline-lanes-sidebar"></div>
+
+      <div id="keyframe-track-stage" class="keyframe-track-stage" title="Drag Frame Ruler to Scrub • Drag Yellow (Obj/Null) or Blue (Cam) Diamond to move Keyframe">
+        <div id="timeline-ruler" class="timeline-ruler"></div>
+        <div id="track-lanes-canvas" class="track-lanes-canvas"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXPORT CODE MODAL -->
+  <div id="export-modal" class="studio-modal-backdrop">
+    <div class="studio-modal-box">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border-alpha);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong style="font-size:0.88rem;">Export Three.js Scene Code</strong>
+          <button id="export-tab-html" class="studio-btn active">Standalone HTML</button>
+          <button id="export-tab-js" class="studio-btn">ES Module (.js)</button>
+        </div>
+        <button id="btn-close-export" class="studio-btn">✕</button>
+      </div>
+      <textarea id="export-code-area" readonly class="export-textarea"></textarea>
+      <div style="padding:10px 14px;border-top:1px solid var(--border-alpha);display:flex;justify-content:flex-end;gap:8px;background:var(--bg-secondary);">
+        <button id="btn-copy-export" class="studio-btn">Copy Code</button>
+        <button id="btn-download-export" class="studio-btn active">Download File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-stack"></div>
+
+  <script type="module" src="./Studio/3D-Studio-app.js"></script>
+</body>
+</html>
