@@ -1,27 +1,32 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Three.js Scene & Keyframe Studio — HeinPop</title>
 
-  <meta name="description" content="Create 3D scenes, edit meshes and materials, set keyframes, and export GLB or Three.js code in your browser. Built with Three.js by HeinPop." />
+  <meta name="description" content="Browser-based Three.js 3D scene builder, mesh & sculpt editor, keyframe animation timeline, and GLB or Three.js code exporter by HeinPop." />
   <meta name="keywords" content="Three.js Scene & Keyframe Studio, Three.js 3D editor, 3D keyframe animation, browser 3D modeling, sculpt 3D online, GLB exporter, HeinPop" />
-  <meta name="author" content="HeinPop" />
-  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Hein Min Zaw (HeinPop)" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://heinpop.xyz/3D_Studio.html" />
   <meta name="google-site-verification" content="HY9HbENiVSk6F7LhIHKzQdf1Nq-7w1SPKz8-RwDo0sU" />
 
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HeinPop" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://heinpop.xyz/3D_Studio.html" />
   <meta property="og:title" content="Three.js Scene & Keyframe Studio — HeinPop" />
-  <meta property="og:description" content="Create 3D scenes, edit meshes and materials, set keyframes, and export GLB or Three.js code in your browser. Built with Three.js by HeinPop." />
+  <meta property="og:description" content="Browser-based Three.js 3D scene builder, mesh & sculpt editor, keyframe animation timeline, and GLB or Three.js code exporter by HeinPop." />
   <meta property="og:image" content="https://heinpop.xyz/img/Normal.jpg" />
+  <meta property="og:image:alt" content="Three.js Scene & Keyframe Studio interface by HeinPop" />
 
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://heinpop.xyz/3D_Studio.html" />
   <meta name="twitter:title" content="Three.js Scene & Keyframe Studio — HeinPop" />
-  <meta name="twitter:description" content="Create 3D scenes, edit meshes and materials, set keyframes, and export GLB or Three.js code in your browser. Built with Three.js by HeinPop." />
+  <meta name="twitter:description" content="Browser-based Three.js 3D scene builder, mesh & sculpt editor, keyframe animation timeline, and GLB or Three.js code exporter by HeinPop." />
   <meta name="twitter:image" content="https://heinpop.xyz/img/Normal.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
@@ -30,18 +35,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="Studio/3D-Studio.css" />
 
+  <!-- Structured Data (SoftwareApplication) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Three.js Scene & Keyframe Studio",
     "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "3D Modeling & Animation Software",
     "operatingSystem": "Web Browser",
+    "browserRequirements": "Requires JavaScript and WebGL",
     "url": "https://heinpop.xyz/3D_Studio.html",
     "image": "https://heinpop.xyz/img/Normal.jpg",
+    "inLanguage": "en",
+    "featureList": [
+      "3D primitive and custom mesh builder",
+      "Vertex, face, and ring mesh modeling with Extrude, Inset, Bevel, and Mirror X",
+      "Interactive 3D sculpt brushes with X-axis symmetry",
+      "Keyframe animation timeline and dope sheet with camera null tracking",
+      "PBR material editor with HDRI/EXR environment lighting",
+      "Export to .GLB, standalone HTML, or Three.js ES Module code"
+    ],
     "author": {
       "@type": "Person",
       "name": "Hein Min Zaw (HeinPop)",
+      "url": "https://heinpop.xyz/",
       "email": "hello@heinpop.xyz"
     },
     "offers": {
