@@ -93,4 +93,16 @@
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
+
+    <!-- Chemistry-Lab folder -->
+    <url>
+        <loc>https://heinpop.xyz/Chemistry-Lab/lab-periodic-atom.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://heinpop.xyz/Chemistry-Lab/detail.html</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
 </urlset>
