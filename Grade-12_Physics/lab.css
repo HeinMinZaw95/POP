@@ -444,12 +444,12 @@
     position: relative;
 }
 
-.lab-canvas-container .telemetry-overlay {
+/* .lab-canvas-container .telemetry-overlay {
     left: 12px;
     right: 58px;
     max-width: calc(100% - 70px);
     box-sizing: border-box;
-}
+} */
 
 .lab-select {
     width: 100%;
