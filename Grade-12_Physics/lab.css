@@ -434,14 +434,323 @@
     transform: scale(1.05);
 }
 
-/* Fullscreen Mode ရောက်သွားသည့်အခါ Canvas Container ကို အပြည့်ချဲ့ရန် */
-#canvasContainer:fullscreen {
-    width: 100vw;
-    height: 100vh;
-    background: #000;
-}
-
 #canvasContainer:fullscreen #physics-canvas {
     width: 100% !important;
     height: 100% !important;
+}
+
+.lab-canvas-container {
+    overflow: hidden;
+    position: relative;
+}
+
+.lab-canvas-container .telemetry-overlay {
+    left: 12px;
+    right: 58px;
+    max-width: calc(100% - 70px);
+    box-sizing: border-box;
+}
+
+.lab-select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.preset-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.preset-btn {
+    padding: 6px 3px;
+    font-size: 0.72rem;
+    border-radius: 7px;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(15, 23, 42, 0.85);
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.preset-btn:hover,
+.preset-btn.active {
+    border-color: #00ffcc;
+    color: #00ffcc;
+    background: rgba(0, 255, 204, 0.12);
+}
+
+.quantum-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: rgba(9, 14, 24, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    color: #cbd5e1;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.btn-row .lab-btn {
+    flex: 1;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+
+.control-hint {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    display: block;
+    line-height: 1.35;
+}
+
+.visual-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+}
+
+.visual-toggles label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.hud-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.hud-kpi {
+    background: rgba(7, 12, 22, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    padding: 5px 7px;
+    backdrop-filter: blur(8px);
+    min-width: 0;
+}
+
+.hud-kpi span {
+    display: block;
+    font-size: 0.6rem;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+}
+
+.hud-kpi strong {
+    display: block;
+    font-size: 0.78rem;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hud-subrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.hit-readout {
+    font-size: 0.68rem;
+    color: #e2e8f0;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(0, 255, 204, 0.14);
+    color: #00ffcc;
+    border: 1px solid rgba(0, 255, 204, 0.35);
+}
+
+.theory-stepper {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(9, 14, 24, 0.9);
+    border: 1px solid rgba(0, 255, 204, 0.25);
+}
+
+.theory-stepper-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: #00ffcc;
+    margin-bottom: 5px;
+}
+
+.theory-stepper p {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.physics-readout {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.math-equation-box {
+    margin-top: 8px;
+    padding: 10px;
+    background: rgba(0, 255, 204, 0.06);
+    border-left: 3px solid #00ffcc;
+    font-size: 13px;
+    color: #00ffcc;
+    overflow-x: auto;
+}
+
+.component-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 40;
+    display: none;
+    background: rgba(10, 16, 28, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    max-width: 260px;
+    backdrop-filter: blur(8px);
+}
+
+.component-tooltip.visible {
+    display: block;
+}
+
+.tooltip-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.tooltip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ffcc;
+    display: inline-block;
+}
+
+.tooltip-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #00ffcc;
+}
+
+.tooltip-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 2px;
+}
+
+.tooltip-desc {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    line-height: 1.35;
+}
+
+.context-lost-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(3, 6, 15, 0.9);
+    color: #00ffcc;
+    font-weight: 700;
+    z-index: 30;
+}
+
+.guide-section {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.9rem;
+}
+
+.guide-card {
+    background: rgba(10, 16, 28, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.guide-card h3 {
+    color: #00ffcc;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+}
+
+.guide-card p {
+    color: #cbd5e1;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hud-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lab-canvas-container .telemetry-overlay {
+        right: 12px;
+        max-width: calc(100% - 24px);
+    }
 }
