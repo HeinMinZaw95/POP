@@ -749,8 +749,8 @@
     .hud-kpis {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .lab-canvas-container .telemetry-overlay {
+    /* .lab-canvas-container .telemetry-overlay {
         right: 12px;
         max-width: calc(100% - 24px);
-    }
+    } */
 }
