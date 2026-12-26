@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schrödinger Equation | HeinPop-Lab</title>
+    <meta name="description" content="Interactive 3D simulation of Hydrogen orbitals, Crank-Nicolson TDSE barrier tunneling, and domain-colored phase surfaces for Grade 12 Physics by HeinPop.">
+    <meta name="keywords" content="Schrödinger Equation Lab, HeinPop Lab, 3D Hydrogen Orbitals, TDSE Tunneling, Quantum Mechanics, Grade 12 Physics, Three.js, HeinPop">
+    <meta name="author" content="Hein Min Zaw (HeinPop)">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://heinpop.xyz/Grade-12_Physics/lab-schrodinger.html">
+    <meta name="google-site-verification" content="HY9HbENiVSk6F7LhIHKzQdf1Nq-7w1SPKz8-RwDo0sU" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HeinPop Lab">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://heinpop.xyz/Grade-12_Physics/lab-schrodinger.html">
+    <meta property="og:title" content="Schrödinger Equation Lab | HeinPop-Lab">
+    <meta property="og:description" content="Interactive 3D simulation of Hydrogen orbitals, Crank-Nicolson TDSE barrier tunneling, and domain-colored phase surfaces for Grade 12 Physics.">
+    <meta property="og:image" content="https://heinpop.xyz/img/3D_Interactive.webp">
+    <meta property="og:image:alt" content="Schrödinger Equation 3D Interactive Lab by HeinPop">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://heinpop.xyz/Grade-12_Physics/lab-schrodinger.html">
+    <meta name="twitter:title" content="Schrödinger Equation Lab | HeinPop-Lab">
+    <meta name="twitter:description" content="Interactive 3D simulation of Hydrogen orbitals, Crank-Nicolson TDSE barrier tunneling, and domain-colored phase surfaces for Grade 12 Physics.">
+    <meta name="twitter:image" content="https://heinpop.xyz/img/3D_Interactive.webp">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="lab.css">
+    <link rel="icon" type="image/x-icon" href="../img/logo.svg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": "Schrödinger Equation Lab",
+      "learningResourceType": "Interactive Simulation",
+      "educationalLevel": "Grade 12 / High School",
+      "about": [
+        "Quantum Mechanics",
+        "Hydrogen Orbitals",
+        "TDSE Barrier Tunneling",
+        "Domain-Colored Phase Surfaces"
+      ],
+      "inLanguage": ["en", "my"],
+      "url": "https://heinpop.xyz/Grade-12_Physics/lab-schrodinger.html",
+      "image": "https://heinpop.xyz/img/3D_Interactive.webp",
+      "author": {
+        "@type": "Person",
+        "name": "Hein Min Zaw (HeinPop)",
+        "url": "https://heinpop.xyz/",
+        "email": "hello@heinpop.xyz"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "HeinPop",
+        "url": "https://heinpop.xyz/"
+      },
+      "description": "Interactive 3D simulation of Hydrogen orbitals, Crank-Nicolson TDSE tunneling, and phase surfaces for Grade 12 Physics."
+    }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js" defer></script>
+
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="lab-schrodinger.js" defer></script>
+</head>
+<body class="dark-theme">
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="../img/logo.svg" alt="HeinPop Logo" class="logo_img">
+            <a href="../index.html#home" class="logo_name">HeinPop</a>
+        </div>
+        <div class="nav-controls">
+            <button id="theme-toggle" class="toolbar-btn" aria-label="Toggle Theme">
+                <span class="material-symbols-outlined">light_mode</span>
+            </button>
+            <button id="lang-toggle" class="toolbar-btn" aria-label="Switch Language">
+                <span class="lang-text">MM</span>
+            </button>
+            <button class="menu-toggle" aria-label="Toggle Navigation">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html#home" data-en="Home" data-mm="ပင်မစာမျက်နှာ">Home</a></li>
+            <li><a href="../index.html#my-workflow" data-en="My-workflow" data-mm="ကျွန်ုပ်၏လုပ်ငန်းစဉ်">About</a></li>
+            <li class="dropdown">
+                <a href="../index.html#skills" class="dropdown-btn">
+                    <span data-en="Specializations" data-mm="ကျွမ်းကျင်မှုများ">Specializations</span>
+                    <span class="material-symbols-outlined dropdown-icon">expand_more</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="../Motion_Graphic_&_Videos.html" data-en="Motion Graphics & Video" data-mm="မိုရှင်းဂရပ်ဖစ်နှင့် ဗီဒီယို">Motion Graphics & Video</a></li>
+                    <li><a href="../Graphic_&_UI_Design.html" data-en="Graphic & UI Design" data-mm="ဂရပ်ဖစ်နှင့် UI ဒီဇိုင်း">Graphic & UI Design</a></li>
+                    <li><a href="../Front-End_Architecture.html" data-en="Front-End Architecture" data-mm="ရှေ့တန်း ဝဘ်ဖွံ့ဖြိုးတိုးတက်မှု">Front-End Architecture</a></li>
+                    <li><a href="../3D_Interactive.html" data-en="3D Interactive" data-mm="3D အပြန်အလှန် တုံ့ပြန်လှုပ်ရှားမှု">3D Interactive</a></li>
+                </ul>
+            </li>
+            <li><a href="../3D_Interactive.html#contact" data-en="Contact" data-mm="ဆက်သွယ်ရန်">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="lab-hero max-container">
+        <div class="lab-header">
+            <span class="section-tagline" data-en="Quantum Mechanics" data-mm="ကွမ်တမ် မက္ကင်းနစ်">Quantum Mechanics</span>
+            <h1 data-en="Schrödinger Equation: Orbitals, TDSE & Phase Surface" data-mm="ရှရိုဒင်ဂါ ညီမျှခြင်း — Orbital များ၊ TDSE နှင့် Phase Surface">Schrödinger Equation: Orbitals, TDSE & Phase Surface</h1>
+            <p data-en="Explore exact hydrogen eigenfunctions, Crank-Nicolson barrier tunneling, and domain-colored phase surfaces."
+               data-mm="Hydrogen eigenfunction များ၊ Crank-Nicolson နံရံဖြတ်ကျော်မှုနှင့် Phase surface တို့ကို လေ့လာပါ။">
+               Explore exact hydrogen eigenfunctions, Crank-Nicolson barrier tunneling, and domain-colored phase surfaces.
+            </p>
+        </div>
+
+        <div class="lab-workspace">
+            <div class="lab-controls-panel">
+                <h3 data-en="Control Center" data-mm="ထိန်းချုပ်ခန်း">Control Center</h3>
+
+                <div class="preset-grid" style="margin-bottom: 14px;">
+                    <button type="button" class="preset-btn" data-preset="1s">1s</button>
+                    <button type="button" class="preset-btn active" data-preset="2p">2p</button>
+                    <button type="button" class="preset-btn" data-preset="3d">3d</button>
+                    <button type="button" class="preset-btn" data-preset="tunnel">Wall</button>
+                    <button type="button" class="preset-btn" data-preset="surface">Surface</button>
+                </div>
+
+                <div class="control-group" style="margin-bottom: 14px;">
+                    <label for="modeSelect" data-en="View Mode:" data-mm="မြင်ကွင်း မုဒ်:">View Mode:</label>
+                    <select id="modeSelect" class="lab-select">
+                        <option value="orbital">3D Hydrogen Orbitals (ψₙₗₘ)</option>
+                        <option value="tunnel">TDSE Wavepacket Tunneling</option>
+                        <option value="surface">Phase Surface (|ψ| + arg(ψ))</option>
+                    </select>
+                </div>
+
+                <div id="orbitalControls">
+                    <div class="control-group" style="margin-bottom: 12px;">
+                        <label for="orbitalSelect" data-en="Orbital Shell:" data-mm="Orbital အဆင့်:">Orbital Shell:</label>
+                        <select id="orbitalSelect" class="lab-select">
+                            <option value="1s">1s (n=1, l=0)</option>
+                            <option value="2p" selected>2p (n=2, l=1)</option>
+                            <option value="3d">3d (n=3, l=2)</option>
+                            <option value="4f">4f (n=4, l=3)</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="margin-bottom: 12px;">
+                        <label for="magneticRange">Magnetic (m): <span id="magneticVal">0</span></label>
+                        <input type="range" id="magneticRange" min="-3" max="3" step="1" value="0">
+                        <span id="orbitalBasisNote" class="control-hint"></span>
+                    </div>
+                    <div class="visual-toggles" style="margin-bottom: 12px;">
+                        <label><input type="checkbox" id="toggleBohrShells"> <span data-en="Bohr Shell Overlay" data-mm="Bohr Shell မျဉ်းကွင်း">Bohr Shell Overlay</span></label>
+                        <label><input type="checkbox" id="toggleSlice"> <span data-en="Nodal Slice (y = 0)" data-mm="Nodal Slice (y = 0)">Nodal Slice (y = 0)</span></label>
+                    </div>
+                </div>
+
+                <div id="tunnelControls" style="display: none;">
+                    <div class="control-group" style="margin-bottom: 12px;">
+                        <label for="momentumRange">Momentum (k₀): <span id="momentumVal">4.6</span></label>
+                        <input type="range" id="momentumRange" min="1.5" max="7.5" step="0.1" value="4.6">
+                    </div>
+                    <div class="control-group" style="margin-bottom: 12px;">
+                        <label for="barrierHeightRange">Barrier (V₀): <span id="barrierHeightVal">11.0</span></label>
+                        <input type="range" id="barrierHeightRange" min="0" max="24" step="0.5" value="11.0">
+                    </div>
+                    <div class="control-group" style="margin-bottom: 12px;">
+                        <label for="barrierWidthRange">Width (a): <span id="barrierWidthVal">1.2</span></label>
+                        <input type="range" id="barrierWidthRange" min="0.4" max="3.0" step="0.1" value="1.2">
+                    </div>
+                    <button type="button" id="firePacketBtn" class="lab-btn btn-primary" style="width: 100%; margin: 4px 0 14px;" data-en="Re-fire Wavepacket" data-mm="လှိုင်းပြန်ပစ်ရန်">Re-fire Wavepacket</button>
+                </div>
+
+                <div id="surfaceControls" style="display: none;">
+                    <div class="control-group" style="margin-bottom: 12px;">
+                        <label for="phaseFreqRange">Phase Freq: <span id="phaseFreqVal">4.5</span></label>
+                        <input type="range" id="phaseFreqRange" min="1.5" max="10.0" step="0.5" value="4.5">
+                    </div>
+                    <div class="control-group" style="margin-bottom: 12px;">
+                        <label for="surfaceAmpRange">Height: <span id="surfaceAmpVal">2.6</span></label>
+                        <input type="range" id="surfaceAmpRange" min="1.0" max="6.5" step="0.2" value="2.6">
+                    </div>
+                </div>
+
+                <div class="btn-row" style="margin-bottom: 10px;">
+                    <button type="button" id="playPauseBtn" class="lab-btn btn-secondary" data-en="Pause" data-mm="ရပ်ထားရန်">Pause</button>
+                    <button type="button" id="measureBtn" class="lab-btn btn-primary" data-en="Sample (|ψ|²)" data-mm="တိုင်းတာရန်">Sample (|ψ|²)</button>
+                </div>
+
+                <div class="visual-toggles" style="margin-bottom: 12px;">
+                    <label><input type="checkbox" id="toggleAxes" checked> <span data-en="3D Axes & Ring" data-mm="3D ဝင်ရိုးနှင့် မျဉ်းကွင်း">3D Axes & Ring</span></label>
+                </div>
+
+                <div class="theory-stepper">
+                    <div class="theory-stepper-head">
+                        <strong id="theoryStepTitle">1. Wavefunction ψ(r,t)</strong>
+                        <span id="theoryStepCounter">1 / 5</span>
+                    </div>
+                    <p id="theoryStepBody"></p>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" id="prevTheoryStep" class="lab-btn btn-secondary" style="flex:1;margin:0;padding:6px;">Prev</button>
+                        <button type="button" id="nextTheoryStep" class="lab-btn btn-primary" style="flex:1;margin:0;padding:6px;">Next</button>
+                    </div>
+                </div>
+
+                <div class="theory-card">
+                    <div class="math-equation-box" style="margin-top: 10px; padding: 10px; background: rgba(0, 255, 204, 0.08); border-left: 3px solid #00ffcc; font-family: monospace; font-size: 14px; color: #00ffcc;">
+                        <p>\( i\frac{\partial \psi}{\partial t} = -\frac{1}{2}\nabla^2 \psi + V(\mathbf{r})\psi \)</p>
+                    </div>
+                </div>
+
+                <div id="physicsReadout" class="physics-readout"></div>
+
+                <button type="button" id="resetSim" class="lab-btn btn-secondary" data-en="Reset Simulation" data-mm="မူလအတိုင်း ပြန်စရန်">Reset Simulation</button>
+                <a href="../3D_Interactive.html" class="lab-btn btn-primary" style="text-decoration: none;" data-en="Back to Main-Lab" data-mm="ပင်မစမ်းသပ်ခန်းများသို့ပြန်ရန်">Back to Main-Lab</a>
+            </div>
+
+            <div class="lab-canvas-container" id="canvasContainer">
+                <div class="telemetry-overlay">
+                    <div>State: <span id="modeStatus" style="color:#00ffcc;">2p (2,1,0)</span></div>
+                    <div>E / V₀: <span id="energyVal">−0.125 / 0.0</span></div>
+                    <div>Plane T / R: <span id="transVal">—</span> | TDSE: <span id="tdseVal">—</span></div>
+                    <div><span id="regimeBadge">EXACT EIGENSTATE</span> | <span id="measureVal">HIT: —</span> | <span id="normVal">∫|ψ|²: —</span></div>
+                </div>
+
+                <div id="component-tooltip" class="component-tooltip" aria-hidden="true" style="position: fixed; pointer-events: none; z-index: 40; display: none; background: rgba(10, 16, 28, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; padding: 10px 12px; max-width: 250px; backdrop-filter: blur(8px);">
+                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                        <span id="tooltipDot" style="width: 8px; height: 8px; border-radius: 50%; background: #00ffcc; display: inline-block;"></span>
+                        <span id="tooltipCategory" style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: #00ffcc;">COMPONENT</span>
+                    </div>
+                    <div id="tooltipName" style="font-size: 0.9rem; font-weight: 700; color: #f8fafc; margin-bottom: 2px;"></div>
+                    <div id="tooltipDesc" style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.35;"></div>
+                </div>
+
+                <div id="context-lost-overlay" class="context-lost-overlay" style="display:none;">
+                    WebGL context lost — rebuilding GPU pipeline...
+                </div>
+
+                <button type="button" id="fullscreenBtn" class="fullscreen-btn" title="Full Screen">
+                    <span class="material-symbols-outlined">fullscreen</span>
+                </button>
+                <canvas id="physics-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- POST-LAB RANDOM QUIZ SECTION (20 Questions Pool -> 3 Random Questions) -->
+        <div class="lab-quiz-section reveal-on-scroll" style="margin-top: 3rem; background: var(--bg-secondary, #121218); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 2rem;">
+            <div class="quiz-header" style="margin-bottom: 1.5rem;">
+                <h3 data-en="Post-Lab Knowledge Check (3 Random Questions)" data-mm="စမ်းသပ်ခန်းအပြီး ဗဟုသုတစစ်ဆေးရန် (ကျပန်းမေးခွန်း ၃ ပုဒ်)">Post-Lab Knowledge Check</h3>
+                <p data-en="Test your understanding through 3 random questions selected from our quantum mechanics question bank."
+                   data-mm="ကွမ်တမ်မက္ကင်းနစ် မေးခွန်းဘဏ် (၂၀ ပုဒ်) ထဲမှ ကျပန်းထုတ်ပေးသော မေးခွန်း ၃ ပုဒ်ဖြင့် စမ်းသပ်ပါ။">
+                   Test your understanding through 3 random questions selected from our quantum mechanics question bank.
+                </p>
+            </div>
+
+            <div id="quiz-form-container">
+                <div id="dynamic-quiz-questions"></div>
+
+                <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem; flex-wrap: wrap;">
+                    <button type="button" id="submit-quiz" class="lab-btn btn-primary" data-en="Submit Answers" data-mm="အဖြေလွှာတင်မည်">Submit Answers</button>
+                    <button type="button" id="refresh-quiz" class="lab-btn btn-secondary" data-en="New Questions" data-mm="မေးခွန်းအသစ်လဲမည်">New Questions</button>
+                    <span id="quiz-result-msg" style="font-weight: bold; font-size: 0.95rem;"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="neon-wrapper">
+        <div class="social reveal-on-scroll">
+            <div class="social-links">
+                <a href="https://github.com/HeinMinZaw95" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="material-symbols-outlined">code</span></a>
+                <a href="https://www.facebook.com/p/Hein-Pop-100028468212689/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Page"><span class="material-symbols-outlined">photo_camera</span></a>
+                <a href="https://www.linkedin.com/in/hein-pop-932a6535a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="material-symbols-outlined">group</span></a>
+                <a href="https://youtube.com/@hein-pop" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><span class="material-symbols-outlined">video_library</span></a>
+            </div>
+        </div>
+        <p class="reveal-on-scroll">© 2026 HeinPop. All Rights Reserved. (Yangon, Myanmar)</p>
+        
+        <div class="contact-info-strip reveal-on-scroll">
+            <div class="contact-item">
+                <span class="material-symbols-outlined">mail</span>
+                <div class="contact-text">
+                    <h3 data-en="Direct Inquiries" data-mm="တိုက်ရိုက် ဆက်သွယ်ရန်">Direct Inquiries</h3>
+                    <a href="mailto:hello@heinpop.xyz">hello@heinpop.xyz</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="material-symbols-outlined">call</span>
+                <div class="contact-text">
+                    <h3 data-en="Studio Business Line" data-mm="ဆက်သွယ်ရန် ဖုန်းနံပါတ်">Studio Business Line</h3>
+                    <a href="tel:+95986255420">+95 9 986 255 420</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="material-symbols-outlined">forum</span>
+                <div class="contact-text">
+                    <h3 data-en="Facebook Page" data-mm="ဖေ့စ်ဘွတ်ခ် ပေ့ချ်">Facebook Page</h3>
+                    <a href="https://www.facebook.com/people/HeinPop/61597163939893/" target="_blank" rel="noopener noreferrer" data-en="HeinPop Official Page" data-mm="HeinPop တရားဝင် ပေ့ချ်">HeinPop Official Page</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const questionBank = [
+            {
+                qEn: "What physical quantity does |ψ(r,t)|² represent according to the Born rule?",
+                qMm: "Born rule အရ |ψ(r,t)|² သည် မည်သည့်ရူပဗေဒတန်ဖိုးကို ကိုယ်စားပြုသနည်း။",
+                optionsEn: ["Probability density of finding the particle", "Electric charge of the nucleus", "Magnetic dipole moment"],
+                optionsMm: ["အမှုန်ကို တွေ့ရှိနိုင်သည့် ဖြစ်နိုင်ခြေ သိပ်သည်းဆ", "နျူကလိယ၏ လျှပ်စစ်ဓာတ်", "သံလိုက်ဒိုင်ပိုလ်"],
+                answer: 0
+            },
+            {
+                qEn: "In the time-dependent Schrödinger equation, what does the Hamiltonian operator H represent?",
+                qMm: "အချိန်နှင့်ဆိုင်သော ရှရိုဒင်ဂါညီမျှခြင်းတွင် Hamiltonian operator H သည် အဘယ်အရာကို ကိုယ်စားပြုသနည်း။",
+                optionsEn: ["Total energy (kinetic + potential)", "Angular momentum only", "Wave speed in vacuum"],
+                optionsMm: ["စုစုပေါင်းစွမ်းအင် (အရွေ့ + အခြေအနေ)", "ထောင့်အလိုက် အရှိန်သာ", "လေဟာနယ် လှိုင်းအလျင်"],
+                answer: 0
+            },
+            {
+                qEn: "What is the principal quantum number (n) for a 3d hydrogen orbital?",
+                qMm: "3d hydrogen orbital တစ်ခုအတွက် principal quantum number (n) မှာ မည်မျှနည်း။",
+                optionsEn: ["n = 3", "n = 2", "n = 1"],
+                optionsMm: ["n = 3", "n = 2", "n = 1"],
+                answer: 0
+            },
+            {
+                qEn: "What is the azimuthal (orbital) quantum number l for a p subshell?",
+                qMm: "p subshell အတွက် orbital quantum number l မှာ မည်မျှနည်း။",
+                optionsEn: ["l = 1", "l = 0", "l = 2"],
+                optionsMm: ["l = 1", "l = 0", "l = 2"],
+                answer: 0
+            },
+            {
+                qEn: "How many valid magnetic quantum numbers (m) exist for d orbitals (l = 2)?",
+                qMm: "d orbital (l = 2) အတွက် ဖြစ်နိုင်သော magnetic quantum number (m) အရေအတွက်မှာ မည်မျှနည်း။",
+                optionsEn: ["5 (−2, −1, 0, +1, +2)", "3 (−1, 0, +1)", "7 (−3 to +3)"],
+                optionsMm: ["၅ ခု (−၂၊ −၁၊ ၀၊ +၁၊ +၂)", "၃ ခု (−၁၊ ၀၊ +၁)", "၇ ခု (−၃ မှ +၃)"],
+                answer: 0
+            },
+            {
+                qEn: "What is true at a nodal plane of a real spherical harmonic Y_lm?",
+                qMm: "Real spherical harmonic Y_lm ၏ nodal plane တွင် မည်သည်က မှန်သနည်း။",
+                optionsEn: ["ψ = 0 and |ψ|² = 0", "ψ reaches maximum amplitude", "Kinetic energy becomes negative"],
+                optionsMm: ["ψ = 0 ဖြစ်ပြီး |ψ|² = 0 ဖြစ်သည်", "ψ အမြင့်ဆုံး ဖြစ်သည်", "အရွေ့စွမ်းအင် အနုတ်ဖြစ်သည်"],
+                answer: 0
+            },
+            {
+                qEn: "Which hydrogen orbital is spherically symmetric with no angular nodes?",
+                qMm: "Angular node မရှိဘဲ စက်လုံးပုံညီမျှသော hydrogen orbital မှာ အဘယ်နည်း။",
+                optionsEn: ["1s (n=1, l=0, m=0)", "2p (n=2, l=1, m=0)", "3d (n=3, l=2, m=0)"],
+                optionsMm: ["1s (n=1, l=0, m=0)", "2p (n=2, l=1, m=0)", "3d (n=3, l=2, m=0)"],
+                answer: 0
+            },
+            {
+                qEn: "What is quantum tunneling?",
+                qMm: "Quantum tunneling ဆိုသည်မှာ အဘယ်နည်း။",
+                optionsEn: ["A particle passing through a potential barrier with E < V₀", "Classical reflection off a rigid wall", "Photon emission from a heated filament"],
+                optionsMm: ["E < V₀ ရှိသည့် potential barrier ကို အမှုန်က ဖြတ်ကျော်နိုင်ခြင်း", "နံရံမှ ပုံမှန်ပြန်ကန်ခြင်း", "ဖိုတွန်ထုတ်လွှတ်ခြင်း"],
+                answer: 0
+            },
+            {
+                qEn: "In quantum tunneling (E < V₀), how does transmission T change as barrier thickness a increases?",
+                qMm: "Quantum tunneling (E < V₀) တွင် နံရံအထူ a တိုးလာပါက transmission T မည်သို့ပြောင်းလဲသနည်း။",
+                optionsEn: ["Decreases exponentially", "Increases linearly", "Remains constant at 100%"],
+                optionsMm: ["Exponential နှုန်းဖြင့် ကျဆင်းသွားသည်", "မျဉ်းဖြောင့်အတိုင်း တိုးလာသည်", "100% အတိုင်း တည်ရှိနေသည်"],
+                answer: 0
+            },
+            {
+                qEn: "What is the conservation relation for stationary plane-wave transmission and reflection?",
+                qMm: "Plane-wave transmission (T) နှင့် reflection (R) တို့၏ တည်မြဲမှုညီမျှခြင်းမှာ အဘယ်နည်း။",
+                optionsEn: ["T + R = 1", "T − R = 1", "T × R = 1"],
+                optionsMm: ["T + R = 1", "T − R = 1", "T × R = 1"],
+                answer: 0
+            },
+            {
+                qEn: "Why is the Crank-Nicolson method popular for 1D TDSE simulations?",
+                qMm: "1D TDSE simulation များတွင် Crank-Nicolson နည်းကို အဘယ်ကြောင့် သုံးကြသနည်း။",
+                optionsEn: ["It is implicit, second-order accurate, and preserves norm", "It requires no matrix operations", "It ignores potential barriers"],
+                optionsMm: ["Implicit ဖြစ်ပြီး norm ကို ထိန်းသိမ်းနိုင်သောကြောင့်", "တွက်ချက်မှု မလိုသောကြောင့်", "Barrier ကို လျစ်လျူရှုသောကြောင့်"],
+                answer: 0
+            },
+            {
+                qEn: "In domain coloring of a complex wavefunction ψ = |ψ|e^{iφ}, what does φ = arg(ψ) represent?",
+                qMm: "Complex wavefunction ψ = |ψ|e^{iφ} ၏ domain coloring တွင် φ = arg(ψ) သည် အဘယ်အရာကို ပြသနည်း။",
+                optionsEn: ["The complex phase angle", "The atomic mass number", "The barrier width"],
+                optionsMm: ["Complex phase ထောင့်", "အက်တမ်ဒြပ်ထုကိန်း", "Barrier အကျယ်"],
+                answer: 0
+            },
+            {
+                qEn: "What are the radial nodes of a hydrogenic orbital equal to?",
+                qMm: "Hydrogenic orbital တစ်ခု၏ radial node အရေအတွက်သည် မည်မျှနှင့် ညီမျှသနည်း။",
+                optionsEn: ["n − l − 1", "n + l", "2l + 1"],
+                optionsMm: ["n − l − 1", "n + l", "2l + 1"],
+                answer: 0
+            },
+            {
+                qEn: "What does the associated Laguerre polynomial govern in the hydrogen atom?",
+                qMm: "Hydrogen atom တွင် associated Laguerre polynomial က မည်သည့်အပိုင်းကို ထိန်းချုပ်သနည်း။",
+                optionsEn: ["The radial wavefunction R_{nl}(r)", "The spin orientation", "The external magnetic field"],
+                optionsMm: ["Radial wavefunction R_{nl}(r)", "Spin အနေအထား", "ပြင်ပသံလိုက်စက်ကွင်း"],
+                answer: 0
+            },
+            {
+                qEn: "Inside a classically forbidden barrier (E < V₀), the wavefunction behaves as:",
+                qMm: "E < V₀ ဖြစ်သော barrier အတွင်းတွင် wavefunction သည် မည်သို့ပြုမူသနည်း။",
+                optionsEn: ["Decaying/growing exponentials (evanescent)", "Purely constant zero everywhere", "Undamped standing waves"],
+                optionsMm: ["Exponential ကျဆင်း/တိုးပွားမှု (evanescent)", "နေရာတိုင်း သုည", "မလျော့သော standing wave"],
+                answer: 0
+            },
+            {
+                qEn: "In natural units (ħ = 1, m = 1), what is the kinetic energy of a free wavepacket with wavenumber k₀?",
+                qMm: "Natural units (ħ = 1, m = 1) တွင် k₀ ရှိသော လွတ်လပ် wavepacket ၏ kinetic energy မှာ မည်မျှနည်း။",
+                optionsEn: ["E = k₀² / 2", "E = 2k₀", "E = 1 / k₀"],
+                optionsMm: ["E = k₀² / 2", "E = 2k₀", "E = 1 / k₀"],
+                answer: 0
+            },
+            {
+                qEn: "What is the ground-state energy of a hydrogen atom in Hartree atomic units?",
+                qMm: "Hartree atomic units ဖြင့် hydrogen atom ၏ ground-state စွမ်းအင်မှာ မည်မျှနည်း။",
+                optionsEn: ["−0.5 Ha", "+0.5 Ha", "0.0 Ha"],
+                optionsMm: ["−0.5 Ha", "+0.5 Ha", "0.0 Ha"],
+                answer: 0
+            },
+            {
+                qEn: "Why do opposite lobes of a real p orbital have different colors in phase plots?",
+                qMm: "Phase plot များတွင် real p orbital ၏ မျက်နှာချင်းဆိုင် lobe များ အရောင်ကွဲရခြင်း အကြောင်းရင်းမှာ အဘယ်နည်း။",
+                optionsEn: ["They have opposite signs (a π phase shift)", "One contains protons and one neutrons", "One has higher mass"],
+                optionsMm: ["လက္ခဏာဆန့်ကျင်ဘက် (π phase shift) ရှိသောကြောင့်", "ပရိုတွန်နှင့် နျူထရွန် ကွဲသောကြောင့်", "ဒြပ်ထုပိုများသောကြောင့်"],
+                answer: 0
+            },
+            {
+                qEn: "What happens to a Gaussian wavepacket's width over time in free-space TDSE evolution?",
+                qMm: "Free-space TDSE တွင် Gaussian wavepacket ၏ အကျယ်သည် အချိန်ကြာလာသည်နှင့်အမျှ မည်သို့ဖြစ်သနည်း။",
+                optionsEn: ["It spreads (disperses) over time", "It collapses into a point", "It stays infinitely narrow"],
+                optionsMm: ["ပျံ့နှံ့သွားသည် (disperses)", "အမှတ်တစ်ခုအဖြစ် စုသွားသည်", "အမြဲကျဉ်းနေသည်"],
+                answer: 0
+            },
+            {
+                qEn: "For f orbitals (l = 3), what is the allowed range of magnetic quantum number m?",
+                qMm: "f orbital (l = 3) အတွက် magnetic quantum number m ၏ ခွင့်ပြုအပိုင်းအခြားမှာ အဘယ်နည်း။",
+                optionsEn: ["−3 to +3", "−1 to +1", "0 to +3"],
+                optionsMm: ["−3 မှ +3", "−1 မှ +1", "0 မှ +3"],
+                answer: 0
+            }
+        ];
+
+        let activeQuizSet = [];
+
+        function loadRandomQuiz() {
+            const shuffled = [...questionBank].sort(() => 0.5 - Math.random());
+            activeQuizSet = shuffled.slice(0, 3);
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            if (activeQuizSet.length === 0) return;
+
+            const container = document.getElementById("dynamic-quiz-questions");
+            if (!container) return;
+            container.innerHTML = "";
+
+            const isMM = (localStorage.getItem("portfolio-lang") === "mm") || document.documentElement.lang === "mm";
+
+            activeQuizSet.forEach((item, index) => {
+                const qText = isMM ? item.qMm : item.qEn;
+                const opts = isMM ? item.optionsMm : item.optionsEn;
+
+                let html = `
+                    <div class="quiz-question-card" style="margin-bottom: 1.25rem;">
+                        <h4 style="color: #00ffcc; margin-bottom: 0.5rem; font-size: 1rem;">${index + 1}. ${qText}</h4>
+                        <div class="quiz-options" style="display: flex; flex-direction: column; gap: 6px; padding-left: 10px;">
+                `;
+
+                opts.forEach((opt, oIndex) => {
+                    html += `
+                        <label style="cursor: pointer; font-size: 0.9rem;">
+                            <input type="radio" name="q_${index}" value="${oIndex}"> ${opt}
+                        </label>
+                    `;
+                });
+
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+
+            const msg = document.getElementById("quiz-result-msg");
+            if (msg) msg.textContent = "";
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadRandomQuiz();
+
+            const langBtn = document.getElementById("lang-toggle");
+            if (langBtn) {
+                langBtn.addEventListener("click", () => {
+                    setTimeout(renderQuiz, 50);
+                });
+            }
+        });
+
+        document.getElementById("refresh-quiz")?.addEventListener("click", () => {
+            loadRandomQuiz();
+        });
+
+        document.getElementById("submit-quiz")?.addEventListener("click", () => {
+            const isMM = (localStorage.getItem("portfolio-lang") === "mm") || document.documentElement.lang === "mm";
+            const msg = document.getElementById("quiz-result-msg");
+            if (!msg) return;
+
+            let score = 0;
+            let allAnswered = true;
+
+            activeQuizSet.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q_${index}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                } else if (parseInt(selected.value, 10) === item.answer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                msg.style.color = "#ee1c4b";
+                msg.textContent = isMM ? "ကျေးဇူးပြု၍ မေးခွန်းအားလုံးကို ဖြေဆိုပါ။" : "Please answer all questions.";
+                return;
+            }
+
+            msg.style.color = "#00ffcc";
+            msg.textContent = isMM
+                ? `သင့်ရမှတ် (${score}/3) ရရှိပါသည်။`
+                : `You got (${score}/3) score.`;
+        });
+    </script>
+
+    <script src="../app.js" defer></script>
+    <script src="physics_main.js" defer></script>
+</body>
+</html>
