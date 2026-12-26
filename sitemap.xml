@@ -3,6 +3,7 @@
     <!-- Root pages -->
     <url>
         <loc>https://heinpop.xyz/</loc>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -23,6 +24,7 @@
     </url>
     <url>
         <loc>https://heinpop.xyz/3D_Studio.html</loc>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -93,15 +95,9 @@
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
-
-    <!-- Chemistry-Lab folder -->
     <url>
-        <loc>https://heinpop.xyz/Chemistry-Lab/lab-periodic-atom.html</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://heinpop.xyz/Chemistry-Lab/detail.html</loc>
+        <loc>https://heinpop.xyz/Grade-12_Physics/lab-schrodinger.html</loc>
+        <lastmod>2026-12-26</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
