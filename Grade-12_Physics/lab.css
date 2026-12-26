@@ -444,13 +444,6 @@
     position: relative;
 }
 
-/* .lab-canvas-container .telemetry-overlay {
-    left: 12px;
-    right: 58px;
-    max-width: calc(100% - 70px);
-    box-sizing: border-box;
-} */
-
 .lab-select {
     width: 100%;
     padding: 8px;
@@ -749,8 +742,4 @@
     .hud-kpis {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    /* .lab-canvas-container .telemetry-overlay {
-        right: 12px;
-        max-width: calc(100% - 24px);
-    } */
 }
